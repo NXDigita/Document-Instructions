@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { mockUser, mockRecentSimulations } from "@/data/mockData";
 import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
-import { GitBranch, Star, Search, Folder, File, Clock, Download, Share2, Plus, GitCommit } from "lucide-react";
+import { GitBranch, Star, Search, Folder, File, Clock, Download, Share2, Plus, GitCommit, Globe, Cpu } from "lucide-react";
 
 export default function DesignVault() {
   const params = useParams();

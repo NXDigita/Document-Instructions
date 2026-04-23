@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { mockUser, mockDomains, mockBadges } from "@/data/mockData";
 import { Link } from "wouter";
 import { AreaChart, Area, LineChart, Line, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
-import { ShieldCheck, ExternalLink, QrCode, Eye } from "lucide-react";
+import { ShieldCheck, ExternalLink, QrCode, Eye, Share2 } from "lucide-react";
 
 const trendData = [
   { date: '1 Dec', score: 72, avg: 70 },

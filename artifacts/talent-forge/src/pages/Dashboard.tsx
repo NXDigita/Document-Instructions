@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { mockUser, mockRecentSimulations, mockChallenges } from "@/data/mockData";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Plus, Activity, Zap, CheckCircle2, AlertTriangle, XCircle, Search } from "lucide-react";
+import { ArrowRight, Plus, Activity, Zap, CheckCircle2, AlertTriangle, XCircle, Search, Trophy } from "lucide-react";
 import { BarChart, Bar, ResponsiveContainer, Tooltip } from "recharts";
 
 const sparklineData = [
