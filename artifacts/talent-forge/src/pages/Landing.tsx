@@ -110,6 +110,7 @@ export default function Landing() {
                   &nbsp;&nbsp;--analysis fea --material "AISI 1045 Steel"
                 </div>
                 {logLines.map((line, i) => {
+                  if (line == null) return null;
                   let className = "text-[#F9FAFB]";
                   if (line.includes("✓") || line.includes("SAFE") || line.includes("PASSED") || line.includes("ACCEPTABLE") || line.includes("CONVERGED")) className = "text-[#22C55E]";
                   else if (line.includes("⚠") || line.includes("WARN")) className = "text-[#FBBF24]";
