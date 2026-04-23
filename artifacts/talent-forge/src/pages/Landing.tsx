@@ -136,26 +136,25 @@ export default function Landing() {
         <section className="bg-[#111827] border-y border-[#1F2937]">
           <div className="max-w-7xl mx-auto px-4 py-6 md:py-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 divide-x-0 md:divide-x divide-[#1F2937]">
-              <div className="flex flex-col items-center text-center">
-                <div className="text-2xl mb-1">⚙️</div>
-                <div className="font-space font-bold text-xl text-white">63</div>
-                <div className="text-sm text-[#9CA3AF]">Active Simulations</div>
-              </div>
-              <div className="flex flex-col items-center text-center border-l md:border-t-0 border-[#1F2937] pl-4 md:pl-8">
-                <div className="text-2xl mb-1">🔬</div>
-                <div className="font-space font-bold text-xl text-white">8</div>
-                <div className="text-sm text-[#9CA3AF]">Mech Simulation Domains</div>
-              </div>
-              <div className="flex flex-col items-center text-center pt-4 md:pt-0 border-t md:border-l md:border-t-0 border-[#1F2937] pl-0 md:pl-8">
-                <div className="text-2xl mb-1">🏆</div>
-                <div className="font-space font-bold text-xl text-white">11,200+</div>
-                <div className="text-sm text-[#9CA3AF]">XP Awarded Today</div>
-              </div>
-              <div className="flex flex-col items-center text-center pt-4 md:pt-0 border-t md:border-l md:border-t-0 border-[#1F2937] pl-4 md:pl-8">
-                <div className="text-2xl mb-1">🌐</div>
-                <div className="font-space font-bold text-xl text-white">1,800+</div>
-                <div className="text-sm text-[#9CA3AF]">Student Portfolios</div>
-              </div>
+              {[
+                { icon: "⚙️", value: "63", label: "Active Simulations" },
+                { icon: "🔬", value: "8", label: "Mech Simulation Domains" },
+                { icon: "🏆", value: "11,200+", label: "XP Awarded Today" },
+                { icon: "🌐", value: "1,800+", label: "Student Portfolios" },
+              ].map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  className={`flex flex-col items-center text-center ${i > 0 ? "md:border-l border-[#1F2937] md:pl-8" : ""}`}
+                >
+                  <div className="text-2xl mb-1">{stat.icon}</div>
+                  <div className="font-space font-bold text-xl text-white">{stat.value}</div>
+                  <div className="text-sm text-[#9CA3AF]">{stat.label}</div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
@@ -230,14 +229,27 @@ export default function Landing() {
 
         {/* DOMAIN GRID */}
         <section className="py-12 px-4 max-w-7xl mx-auto">
-          <div className="mb-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+            className="mb-10 text-center"
+          >
             <h2 className="font-space font-bold text-3xl text-white mb-4">Master Every Domain</h2>
             <p className="text-[#9CA3AF] max-w-2xl mx-auto">Tackle challenges across the core disciplines of mechanical engineering.</p>
-          </div>
-          
+          </motion.div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {mockDomains.map((domain, i) => (
-              <div key={i} className="bg-[#111827] rounded-lg p-5 border border-[#1F2937] flex items-start gap-4">
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
+                className="bg-[#111827] rounded-lg p-5 border border-[#1F2937] flex items-start gap-4"
+              >
                 <div className="text-2xl mt-1">{domain.icon}</div>
                 <div>
                   <h4 className="font-space font-semibold text-white mb-1">{domain.name}</h4>
@@ -253,7 +265,7 @@ export default function Landing() {
                     {domain.attempts * 3} challenges
                   </span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
