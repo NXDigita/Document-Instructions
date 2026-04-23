@@ -54,7 +54,7 @@ export default function Landing() {
 
       <main className="flex-1 mt-16 z-10">
         {/* HERO SECTION */}
-        <section className="pt-24 pb-16 px-4 lg:px-8 max-w-7xl mx-auto flex flex-col items-start text-left">
+        <section className="pt-24 pb-16 px-4 lg:px-8 max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-12 items-center text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ export default function Landing() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="w-full max-w-4xl mt-16 text-left"
+            className="w-full text-left"
           >
             <div className="bg-[#050A14] border-l-[3px] border-[#F97316] rounded-r-lg shadow-2xl overflow-hidden flex flex-col border-y border-r border-[#1F2937]">
               <div className="bg-[#111827] px-4 py-2 border-b border-[#1F2937] flex items-center gap-2">
