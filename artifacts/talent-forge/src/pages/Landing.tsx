@@ -163,7 +163,13 @@ export default function Landing() {
         {/* HOW IT WORKS (3 MODULE CARDS) */}
         <section className="py-20 px-4 max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0 }}
+              className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full"
+            >
               <div className="w-12 h-12 rounded bg-[#1F2937] flex items-center justify-center mb-6 group-hover:bg-[#F97316]/10 group-hover:text-[#F97316] text-[#60A5FA] transition-colors">
                 <GitBranch className="w-6 h-6" />
               </div>
@@ -176,9 +182,15 @@ export default function Landing() {
               <Link href="/designvault" className="inline-flex items-center text-[#F97316] text-sm font-medium hover:text-[#EA6C0A]">
                 Open Design Vault <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
-            </div>
+            </motion.div>
 
-            <div className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full"
+            >
               <div className="w-12 h-12 rounded bg-[#1F2937] flex items-center justify-center mb-6 group-hover:bg-[#F97316]/10 group-hover:text-[#F97316] text-[#60A5FA] transition-colors">
                 <Cpu className="w-6 h-6" />
               </div>
@@ -191,9 +203,15 @@ export default function Landing() {
               <Link href="/simforge" className="inline-flex items-center text-[#F97316] text-sm font-medium hover:text-[#EA6C0A]">
                 Open SimForge <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
-            </div>
+            </motion.div>
 
-            <div className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="bg-[#111827] rounded-lg p-6 border border-[#1F2937] hover:border-[#F97316] hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all group flex flex-col h-full"
+            >
               <div className="w-12 h-12 rounded bg-[#1F2937] flex items-center justify-center mb-6 group-hover:bg-[#F97316]/10 group-hover:text-[#F97316] text-[#60A5FA] transition-colors">
                 <Globe className="w-6 h-6" />
               </div>
@@ -206,7 +224,7 @@ export default function Landing() {
               <Link href="/mechedge" className="inline-flex items-center text-[#F97316] text-sm font-medium hover:text-[#EA6C0A]">
                 Open MechEdge <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
-            </div>
+            </motion.div>
           </div>
         </section>
 
