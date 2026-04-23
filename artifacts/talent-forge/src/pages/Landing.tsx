@@ -54,7 +54,7 @@ export default function Landing() {
 
       <main className="flex-1 mt-16 z-10">
         {/* HERO SECTION */}
-        <section className="pt-24 pb-16 px-4 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center">
+        <section className="pt-24 pb-16 px-4 lg:px-8 max-w-7xl mx-auto flex flex-col items-start text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -69,13 +69,13 @@ export default function Landing() {
               <span className="text-white block">Your Designs.</span>
               <span className="text-[#F97316] block">Stress-Tested. Verified.</span>
             </h1>
-            <p className="text-[#9CA3AF] text-[17px] leading-[1.7] max-w-[560px] mx-auto mb-10">
+            <p className="text-[#9CA3AF] text-[17px] leading-[1.7] max-w-[560px] mb-10">
               Build CAD models, run FEA stress analyses, simulate fluid dynamics,
               and validate manufacturing feasibility — all inside a browser.
               Every simulation earns a blockchain credential your next employer
               can verify in one click.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-start justify-start gap-4">
               <Link href="/dashboard" className="w-full sm:w-auto h-12 px-8 bg-[#F97316] hover:bg-[#EA6C0A] text-white font-bold rounded-md flex items-center justify-center gap-2 transition-all hover:shadow-[0_4px_12px_rgba(249,115,22,0.4)]">
                 <Settings className="w-5 h-5" /> Start Simulating — Free
               </Link>
