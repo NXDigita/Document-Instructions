@@ -1,0 +1,1484 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║      TALENT FORGE — MECHANICAL ENGINEERING SIMULATION LAB & PORTFOLIO       ║
+║      MVP Web Application — Enhanced Prompt v2.0                             ║
+║      Concept: "Mech DevOps" — Design Work as Engineering Infrastructure     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧠  THE CORE CONCEPT — "MECH DEVOPS"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This platform reimagines the entire software DevOps pipeline — but for
+Mechanical Engineers. Instead of code commits, you commit CAD assemblies.
+Instead of unit tests, you run FEA stress analyses and CFD flow simulations.
+Instead of deployment logs, you get mesh convergence logs and von Mises
+stress heat maps. Instead of CDN distribution, your verified credentials
+are distributed to manufacturing firms, R&D labs, and automotive companies
+globally.
+
+A Mechanical Engineering student's career suffers from a fundamental
+problem: their best work lives inside proprietary CAD software on a
+college lab computer. Nobody can see it. Nobody can verify it.
+Talent Forge changes that — every design they build is committed,
+every simulation they run is a deployment, every passing analysis
+earns a blockchain-verified credential.
+
+THREE INTERCONNECTED MODULES — each mirroring a world-class developer tool:
+
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │  MODULE 1 — DESIGN VAULT       (modeled after GitHub)               │
+  │  "Your mechanical engineering repository. Commit CAD models,        │
+  │   GD&T drawings, material specs, and BOM files. Version            │
+  │   every design iteration. Fork peer projects. Build a              │
+  │   living engineering portfolio that employers can browse."          │
+  ├──────────────────────────────────────────────────────────────────────┤
+  │  MODULE 2 — SIM FORGE          (modeled after Vercel)               │
+  │  "Deploy your FEA, CFD, kinematics, and manufacturing              │
+  │   simulations like a production pipeline. Watch the                │
+  │   analysis engine execute stage by stage — meshing,               │
+  │   solver convergence, stress mapping, result validation.           │
+  │   Every analysis is a deployment event with a run ID."             │
+  ├──────────────────────────────────────────────────────────────────────┤
+  │  MODULE 3 — MECH EDGE          (modeled after Cloudflare)           │
+  │  "Your globally distributed engineering skill profile.             │
+  │   Real analytics on design performance, FEA accuracy,             │
+  │   manufacturing feasibility scores. Credential Shield             │
+  │   blocks fake resume claims. NFT badges distributed               │
+  │   instantly to any employer, anywhere, in one click."             │
+  └──────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨  DESIGN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Philosophy:
+  The visual language is precision-grade industrial meets modern SaaS.
+  Think: a Siemens NX or ANSYS Workbench interface stripped of bloat
+  and rebuilt with the clean authority of GitHub's dark mode, Vercel's
+  deployment dashboard, and Cloudflare's analytics. Every surface should
+  feel like an engineering tool used by practicing professionals at Tata
+  Motors, ISRO, or Mahindra — not a student learning app.
+
+  Dominant character: structured, grid-aligned, data-dense, dark.
+  Accent character: precision orange + steel blue — the industrial palette.
+
+Core Color Palette:
+
+  /* ── Backgrounds ── */
+  --bg-root:        #0A0F1E   Deep navy-black — engineering blueprint feel
+  --bg-surface:     #111827   Card and panel surfaces
+  --bg-elevated:    #1F2937   Modals, dropdowns, active panels
+  --bg-input:       #1A2232   Input fields, code/log blocks
+  --bg-blueprint:   #0D1B2A   Blueprint-tinted panels (FEA, CAD views)
+
+  /* ── Industrial Accent Suite ── */
+  --accent-orange:  #F97316   Primary CTA — industrial safety orange
+  --accent-steel:   #60A5FA   Secondary — precision steel blue
+  --accent-teal:    #2DD4BF   Tertiary — coolant / fluid dynamics teal
+  --accent-amber:   #FBBF24   Warning / in-progress states
+  --accent-red:     #EF4444   Failure / critical stress states
+  --accent-green:   #22C55E   Pass / safe zone indicators
+
+  /* ── FEA / Stress Map Colors (heat spectrum) ── */
+  --stress-critical:  #FF0000   Maximum stress — red (failure zone)
+  --stress-high:      #FF6B00   High stress — orange
+  --stress-medium:    #FFFF00   Medium stress — yellow
+  --stress-low:       #00FF88   Low stress — green
+  --stress-none:      #0080FF   No stress — blue (safe zone)
+
+  /* ── CFD / Flow Colors ── */
+  --flow-max:       #FF4444   Maximum velocity — red
+  --flow-mid:       #44AAFF   Medium velocity — blue
+  --flow-min:       #AADDFF   Low velocity — light blue
+  --pressure-high:  #FF6600   High pressure zone
+  --pressure-low:   #0066FF   Low pressure zone
+
+  /* ── Borders & Dividers ── */
+  --border-default: #1F2937   Standard card borders
+  --border-active:  #F97316   Active / selected element
+  --border-muted:   #374151   Subdued dividers
+
+  /* ── Typography ── */
+  --text-primary:   #F9FAFB   Main readable text
+  --text-secondary: #9CA3AF   Descriptions, metadata
+  --text-muted:     #6B7280   Timestamps, disabled states
+  --text-value:     #60A5FA   Technical readouts, measurements
+  --text-pass:      #22C55E   Pass / success values
+  --text-fail:      #EF4444   Fail / critical values
+  --text-warn:      #FBBF24   Warning / borderline values
+
+  /* ── Shadows ── */
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3)
+  --shadow-glow-orange: 0 0 20px rgba(249,115,22,0.2)
+  --shadow-glow-blue:   0 0 20px rgba(96,165,250,0.15)
+
+Typography:
+  Heading Font:    "Space Grotesk" — geometric, modern, industrial authority
+  Body Font:       "Inter" — clean readable body and labels
+  Technical Font:  "JetBrains Mono" — all measurements, values, logs,
+                   file names, material properties, simulation outputs
+  Google Fonts load both: Space Grotesk (500,600,700) + Inter (400,500)
+                          + JetBrains Mono (400,500)
+
+  Hero H1:         56px, Space Grotesk 700, --text-primary
+  Section H2:      32px, Space Grotesk 600
+  Card Title:      18px, Space Grotesk 600
+  Body:            15px, Inter 400, --text-secondary, line-height 1.7
+  Technical vals:  14px, JetBrains Mono, --text-value
+  Log lines:       13px, JetBrains Mono, monospace terminal
+
+Component Language:
+  Cards:
+    background: --bg-surface
+    border: 1px solid --border-default
+    border-radius: 8px (tight — industrial, not playful)
+    On hover: border-color --accent-orange,
+              box-shadow: --shadow-glow-orange
+
+  Primary Buttons:
+    bg: --accent-orange (#F97316)
+    color: white, font-weight 700
+    border-radius: 6px
+    On hover: bg #EA6C0A, box-shadow: 0 4px 12px rgba(249,115,22,0.4)
+
+  Secondary Buttons (outline):
+    border: 1.5px solid --accent-steel
+    color: --accent-steel
+    bg: transparent
+    On hover: bg rgba(96,165,250,0.08)
+
+  Status Badges (pill, 11px uppercase monospace):
+    ● SAFE:      bg #14532D, color #22C55E, border 1px #166534
+    ● CRITICAL:  bg #450A0A, color #EF4444, border 1px #7F1D1D
+    ● WARNING:   bg #451A03, color #FBBF24, border 1px #78350F
+    ● RUNNING:   bg #1C1917, color #FBBF24, border 1px #78350F
+    ● PASSED:    bg #052E16, color #22C55E, border 1px #14532D
+    ● FAILED:    bg #450A0A, color #EF4444, border 1px #991B1B
+    ● MESHING:   bg #1E3A5F, color #60A5FA, border 1px #1D4ED8
+
+  Terminal / Log Blocks:
+    bg: #050A14 (near-black blueprint)
+    font: JetBrains Mono 13px
+    border-left: 3px solid --accent-orange
+    padding: 16px 20px
+    border-radius: 0 8px 8px 0
+    overflow-x: auto
+
+  FEA Stress Map (SVG visualization):
+    Render a stylized cross-section or 2D part outline
+    filled with gradient zones using the stress heat spectrum
+    Color key legend on the right (red → blue scale)
+    Overlay: displacement arrows, max stress annotation
+
+  CFD Flow Map (SVG visualization):
+    Stream lines animated with CSS motion path
+    Arrow indicators showing flow direction
+    Pressure contours as filled regions
+    Velocity magnitude color map (red = fast, blue = slow)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗂️  ROUTES & PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /                        Landing page — product hero
+  /signup                  Onboarding flow
+  /dashboard               Mechanical Engineering command center
+  /designvault             MODULE 1: GitHub-style CAD repository
+  /designvault/:projectId  Individual design project view
+  /simforge                MODULE 2: Vercel-style simulation pipeline
+  /simforge/:runId         Live simulation run with real-time analysis logs
+  /mechedge                MODULE 3: Cloudflare-style skill analytics hub
+  /challenges              Mech challenge library (domain mission bank)
+  /challenges/:id          Individual challenge workspace
+  /portfolio/:username     Public-facing candidate portfolio (no login)
+  /leaderboard             Global Mechanical Engineering skill rankings
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📄  PAGE-BY-PAGE SPECIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 1:  /  — LANDING PAGE
+─────────────────────────────────────────────────────────────────────────────
+
+NAVBAR (fixed, --bg-root, border-bottom 1px --border-default):
+  Left:   ⚙️ icon + "Talent Forge" Space Grotesk bold white
+          + "MECH LAB" small uppercase orange badge chip
+  Center: Design Vault | SimForge | MechEdge | Challenges | Leaderboard
+  Right:  `Sign In` ghost + `Start Designing →` orange primary button
+
+HERO SECTION:
+  Background: --bg-root with animated engineering blueprint overlay:
+    Very faint SVG isometric grid (hexagonal or orthographic projection
+    grid lines at 0.03 opacity) that slowly drifts upward with CSS
+    @keyframes translateY animation. Gives the feel of an infinite
+    engineering drawing canvas.
+
+  Eyebrow label (JetBrains Mono, --accent-orange, 12px uppercase):
+    ▸ FEA · CFD · CAD · KINEMATICS · MANUFACTURING — SIMULATION ENGINE v2.0
+
+  H1 (56px, Space Grotesk 700, two lines):
+    Line 1: "Your Designs." — white
+    Line 2: "Stress-Tested. Verified." — --accent-orange
+
+  Sub (17px Inter, --text-secondary, max-width 560px):
+    "Build CAD models, run FEA stress analyses, simulate fluid dynamics,
+     and validate manufacturing feasibility — all inside a browser.
+     Every simulation earns a blockchain credential your next employer
+     can verify in one click."
+
+  Two CTA Buttons:
+    [ ⚙️ Start Simulating — Free ]  (orange primary, large 48px)
+    [ Watch a Live FEA Run ]         (ghost, --accent-steel, ▶ icon)
+
+  ANIMATED TERMINAL BLOCK (hero centerpiece below buttons):
+    Dark terminal card (--bg-blueprint bg, border-left 3px orange):
+    Lines stream in one-by-one at 160ms intervals:
+
+    ┌──────────────────────────────────────────────────────────────────┐
+    │  $ talent-forge simulate --project "spur-gear-assembly"          │
+    │    --analysis fea --material "AISI 1045 Steel"                  │
+    │                                                                  │
+    │  ▸ Initializing Simulation Engine...                    ✓       │
+    │  ▸ Loading CAD model: spur_gear_v3.step (2.4 MB)        ✓       │
+    │  ▸ Material properties applied: E=205 GPa, ν=0.29       ✓       │
+    │  ▸ Auto-meshing: 42,800 tetrahedral elements...                  │
+    │    ████████████████████░░░░  84% — Refining contact zones        │
+    │  ▸ Mesh quality check: Jacobian ratio 0.92 ✓                    │
+    │  ▸ Applying boundary conditions: 450 N·m torque load   ✓        │
+    │  ▸ Running von Mises stress solver...                            │
+    │  ▸ Convergence: Iteration 47 — residual 2.1e-6 ✓ CONVERGED     │
+    │  ▸ Peak von Mises Stress: 187.4 MPa                             │
+    │    Safety Factor: 2.84  → STATUS: ✅ SAFE                       │
+    │  ▸ Score: 89/100 · XP: +320 · Badge: "Gear Analysis Pro" →mint  │
+    └──────────────────────────────────────────────────────────────────┘
+
+STATS STRIP (4 cards, dark surface):
+  ⚙️ 63 Active Simulations   |  🔬 8 Mech Simulation Domains
+  🏆 11,200+ XP Awarded Today |  🌐 1,800+ Student Portfolios
+
+HOW IT WORKS (3 module cards):
+  Card 1 — Design Vault (GitBranch icon):
+    "Commit your CAD files, GD&T drawings, BOM sheets, and material
+     specs to your engineering repository. Track every version.
+     Fork peer designs. Never lose a design iteration again."
+    → Open Design Vault
+
+  Card 2 — SimForge (Cpu icon):
+    "Run FEA, CFD, kinematic, and manufacturing analyses like a
+     CI/CD pipeline. Watch your mesh build, solver converge,
+     and stress maps render in real time — stage by stage."
+    → Open SimForge
+
+  Card 3 — MechEdge (Globe icon):
+    "Your globally distributed skill profile. Stress scores,
+     convergence rates, safety factor histories. Employers verify
+     your FEA credentials without an interview. One link. Forever."
+    → Open MechEdge
+
+SIMULATION DOMAIN GRID (6 cards, 3×2):
+  Card 1 — ⚙️ FEA / Structural Analysis
+    "Von Mises stress, displacement, fatigue life, buckling.
+     Auto-meshed models evaluated against industry safety factors."
+    47 challenges
+
+  Card 2 — 🌊 CFD / Fluid Dynamics
+    "Internal pipe flow, heat exchangers, aerodynamic drag,
+     pressure drop. Velocity profile and turbulence auto-graded."
+    31 challenges
+
+  Card 3 — 🔩 CAD / Product Design
+    "SolidWorks-equivalent part modelling, assembly constraints,
+     GD&T annotation, and engineering drawing validation."
+    52 challenges
+
+  Card 4 — 🔄 Kinematics & Dynamics
+    "Linkage mechanisms, gear trains, cam-follower systems.
+     Velocity, acceleration, and force transmission analysis."
+    28 challenges
+
+  Card 5 — 🏭 Manufacturing Process
+    "CNC machining feasibility, casting defect prediction,
+     weld joint analysis, process cost optimization."
+    35 challenges
+
+  Card 6 — 🌡️ Thermal / Heat Transfer
+    "Steady-state conduction, convection coefficients, thermal
+     stress coupling, cooling fin design and optimization."
+    24 challenges
+
+LIVE LEADERBOARD TICKER (scrolling marquee):
+  🥇 Raj M. — 16,400 XP  🥈 Divya K. — 14,200 XP  🥉 Arjun T.
+   — 12,900 XP  🎯 Priya S. — 11,800 XP  ...
+  JetBrains Mono, --accent-orange, auto-scroll
+
+CTA BANNER:
+  bg: linear-gradient(135deg, #0A0F1E, #1a1a2e)
+  border: 1px solid --border-default, border-radius 12px
+  H2: "Ready to run your first FEA simulation?"
+  Sub: "No ANSYS license. No CAD lab. No hardware. Just design and prove it."
+  Button: `Create Free Account →` (orange)
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 2:  /dashboard  — MECHANICAL ENGINEERING COMMAND CENTER
+─────────────────────────────────────────────────────────────────────────────
+
+LAYOUT:
+  Fixed top navbar + fixed left sidebar (248px) + scrollable main
+
+TOP NAVBAR:
+  Left:   ⚙️ Talent Forge  ›  Dashboard
+  Center: Search "Search challenges, designs, analysis runs..."
+  Right:  Notification bell + Avatar dropdown
+
+LEFT SIDEBAR:
+  User card:
+    Avatar "RK" (orange circle) + "Raj Kumar"
+    "Mechanical Eng. · Expert Tier 🟠"
+    TFES: "86/100" — small green pill
+
+  Navigation (Lucide icons):
+  ────────────────────────
+  🏠 Dashboard         ← active (left border --accent-orange)
+  📐 Design Vault
+  🔬 SimForge
+  🌐 MechEdge
+  ────────────────────────
+  🎯 Challenges
+  🏆 Leaderboard
+  👤 My Portfolio
+  ────────────────────────
+  ⚙️  Settings
+  ────────────────────────
+
+  Bottom — XP card:
+    "Expert → Master"
+    Amber progress bar 72%: "4,320 / 6,000 XP"
+    JetBrains Mono label
+
+MAIN CONTENT:
+
+  GREETING:
+    "Good morning, Raj 👋"  (Space Grotesk 28px)
+    Sub: "2 simulations running · 1 convergence warning · 4 new project matches"
+    Right: `+ New Simulation` orange button
+
+  STAT CARDS (4, flex row):
+
+    Card 1 — TFES Score:
+      Large "86" in --accent-orange, circular SVG arc gauge
+      "/100" in --text-muted · "+4 this week" --text-pass sub
+      Gauge arc fills orange proportionally
+
+    Card 2 — Simulations Run:
+      Large "63" · "Total analyses"
+      "17 FEA · 9 CFD · 12 CAD · 8 Kinematics · 17 other"
+      Spark bar chart (Recharts MiniBarChart, 30-day trend)
+
+    Card 3 — Safety Factor Avg:
+      Large "2.7x" in --accent-steel
+      "Across all structural analyses"
+      Sub: "Industry standard: >1.5x — You're ✅ above threshold"
+
+    Card 4 — NFT Badges:
+      Large "8" in accent-purple (#A78BFA)
+      "3 newly minted this month"
+      Mini hexagonal badge icons strip
+
+  RECENT SIMULATION RUNS (engineering commit history):
+    Title: "Recent Analysis Deployments"
+    Sub: "Your last 10 simulation runs"
+
+    Table columns:
+    Status | Project | Analysis Type | Score | Safety Factor | Duration | Trigger | Action
+
+    Rows:
+    ✅ SAFE     spur-gear-assembly    FEA Structural  89/100  SF: 2.84  4.2s  Manual   [Inspect]
+    ❌ CRITICAL bracket-mount-v1      FEA Structural  31/100  SF: 0.87  3.8s  Auto     [Debug]
+    ⚠️  WARN    pipe-bend-flow        CFD Internal    74/100  ΔP: +12%  6.1s  Manual   [Review]
+    ✅ SAFE     gear-train-4stage     Kinematics      92/100  η: 94%    2.9s  Manual   [Inspect]
+    ✅ SAFE     cooling-fin-array     Thermal FEA     87/100  ΔT: 38°C  5.5s  Manual   [Inspect]
+    ❌ FAILED   cam-follower-jump     Kinematics      28/100  —         2.3s  Auto     [Debug]
+
+    Status dots: ● green=SAFE, ● red=CRITICAL/FAILED, ● amber=WARN
+    Safety Factor shown as red if SF<1.5, amber if 1.5–2.0, green if >2.0
+
+  ACTIVE CHALLENGES (2-column mission cards):
+    Card:
+    ┌────────────────────────────────────────────────────────────┐
+    │ 🟠 IN PROGRESS                              Due: 3 days   │
+    │ ────────────────────────────────────────────────────────── │
+    │ FEA Analysis of a Cantilever Beam under Point Load        │
+    │ Domain: FEA · Structural · Difficulty: Intermediate        │
+    │ ────────────────────────────────────────────────────────── │
+    │ Reward: 320 XP + ₹9,500 + "Structural Analysis" Badge     │
+    │ Progress: ████████████░░░░  72% complete                  │
+    │                                         [Continue →]       │
+    └────────────────────────────────────────────────────────────┘
+
+  FEA PREVIEW WIDGET (inline dashboard):
+    Title: "Last FEA Output — Spur Gear Assembly"
+    SVG stress map panel (240px height):
+      2D cross-section of a gear tooth profile
+      Filled with heat-map gradient zones:
+        Root fillet area: red (#FF0000) — max stress zone
+        Tooth body:       orange → yellow → green gradient
+        Hub area:         blue (#0080FF) — minimal stress
+      Overlay: "Max: 187.4 MPa" annotation with leader line
+               "Min: 12.1 MPa" annotation on hub
+      Color scale legend (vertical bar right side):
+        0 MPa (blue) → 50 → 100 → 150 → 187+ (red)
+    Bottom row:
+      "Safety Factor: 2.84 ✅  |  Yield Strength: 530 MPa
+       Max Displacement: 0.043 mm  |  Mesh: 42,800 elements"
+    Link: "Open full analysis in SimForge →"
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 3:  /designvault  — MODULE 1 (GitHub Interface)
+─────────────────────────────────────────────────────────────────────────────
+
+CONCEPT:
+  This is the student's engineering version of GitHub — but for
+  mechanical design files. Repositories contain:
+    - CAD part files (.step, .iges, .stl, .sldprt)
+    - Assembly files (.sldasm, .step)
+    - Engineering drawings (.pdf, .dwg)
+    - Material spec sheets (.json, .csv)
+    - BOM (Bill of Materials) files (.csv, .xlsx converted to .json)
+    - FEA result exports (.fea.json, .simlog)
+    - CFD result exports (.cfd.json, .csv)
+    - GD&T annotation files (.gdt.json)
+    - README documentation (.md)
+
+TOP PROFILE BAR (GitHub-style header):
+  Avatar "RK" + username "raj-kumar-mech"
+  Tabs: [ Overview | Repositories | Projects | Badges | Forks ]
+
+OVERVIEW TAB:
+
+  Left column (300px):
+    Profile card:
+      Avatar (orange circle) + "Raj Kumar"
+      "Mechanical Engineer · Coimbatore, TN"
+      "Expert Tier 🟠"
+      TFES Score: 86/100
+      Bio: "Passionate about structural design and FEA optimization.
+            63 simulations. 8 verified badges. Avg safety factor 2.7x."
+      Stats: Repositories: 16 | Stars: 47 | Forks received: 12
+
+    Verified Skills (domain chips):
+      [✅ FEA Structural]  [✅ CAD Modelling]  [⭕ CFD Flow]
+      [✅ Gear Train Design] [✅ Thermal Analysis] [⭕ Manufacturing]
+      [✅ GD&T]            [⭕ Cam Kinematics]
+      Green = passed sim · Grey = not yet attempted
+
+  Right column (main):
+    CONTRIBUTION HEATMAP (GitHub-style, 52 weeks × 7 days):
+      Title: "Design & Simulation Activity"
+      Each cell = simulation or commit on that day:
+        0 activity:   #111827 (dark)
+        1 activity:   #1c3a1f (very dark green)
+        2–3:          #14532d (dark green)
+        4–6:          #16a34a (medium green)
+        7+:           #22c55e (bright green)
+      Hover tooltip: "4 simulations on Jan 14 — FEA x2, CAD x1, CFD x1"
+      Below: "63 simulations and commits in the last year"
+      Pure SVG rect elements — no library
+
+    PINNED PROJECTS (6 cards, 2×3 grid):
+      Project Card:
+      ┌──────────────────────────────────────────────┐
+      │ 📐 spur-gear-assembly                        │
+      │ ────────────────────────────────────────     │
+      │ Full FEA of a 4-stage spur gear assembly    │
+      │ under 450 N·m torque. AISI 1045 steel.      │
+      │ Best Score: 89/100 ✅  SF: 2.84             │
+      │ ────────────────────────────────────────     │
+      │ ⚙️ FEA · Structural   🕐 Updated 1 day ago │
+      │ ★ 18 stars    🍴 5 forks                    │
+      └──────────────────────────────────────────────┘
+
+REPOSITORIES TAB:
+  Search bar + Sort (Recent | Stars | Analysis Type)
+  Repo list rows:
+    📐 project-name · short description · analysis type tag · score badge
+       · "⭐ 18" · "🍴 5" · "Updated 2 days ago" · [Open]
+
+PROJECT DETAIL PAGE  /designvault/:projectId:
+
+  REPO HEADER:
+    raj-kumar-mech / spur-gear-assembly
+    Tabs: [ Files | Simulations | Commits | Score Report | Settings ]
+    Right: [ ⭐ Star 18 ] [ 🍴 Fork ] [ 📤 Share ] [ 🔬 New Analysis ]
+
+  BRANCH SELECTOR:
+    Branch: main ▾  |  "3 branches · 11 commits"
+
+  FILE TREE + VIEWER (split panel):
+    Left panel (file tree, 256px):
+    ┌─────────────────────────────────────┐
+    │ 📐 spur-gear-assembly               │
+    │ ├── 📄 README.md                    │
+    │ ├── 📁 cad-files/                   │
+    │ │   ├── 🔩 gear_pinion.step         │
+    │ │   ├── 🔩 gear_wheel.step          │
+    │ │   └── 🔩 assembly_v3.step         │
+    │ ├── 📁 drawings/                    │
+    │ │   ├── 📋 pinion_drawing.pdf       │
+    │ │   └── 📋 gdt_annotations.json    │
+    │ ├── 📁 materials/                   │
+    │ │   └── 📋 AISI1045_props.json      │
+    │ ├── 📁 simulations/                 │
+    │ │   ├── 📊 fea_run_001.simlog       │
+    │ │   ├── 📊 fea_run_002.simlog       │
+    │ │   └── 📊 fea_run_003.simlog       │
+    │ └── 📁 results/                     │
+    │     ├── 📈 stress_map_v3.fea.json   │
+    │     └── 📄 report_final.md          │
+    └─────────────────────────────────────┘
+
+    Right panel (file viewer):
+      README.md → rendered markdown
+      .step files → render a clean wireframe SVG preview
+                    (isometric projection, grey fill, orange edges)
+      .simlog files → formatted JSON with syntax highlighting
+      .fea.json → render inline stress map visualization
+      AISI1045_props.json → rendered as a material properties table:
+        Property          | Value    | Unit
+        ──────────────────|──────────|──────
+        Young's Modulus   | 205      | GPa
+        Poisson's Ratio   | 0.29     | —
+        Yield Strength    | 530      | MPa
+        Ultimate Strength | 625      | MPa
+        Density           | 7,850    | kg/m³
+        Thermal Conduct.  | 49.8     | W/(m·K)
+
+  COMMIT HISTORY:
+    ● "Refined mesh in root fillet zone — SF improved 2.1→2.84" 1d ago [a3f9c1]
+    ● "Updated material: Upgraded 1020→1045 steel for better yield" 3d ago [b7e2d4]
+    ● "Fixed assembly constraint — pinion misalignment corrected" 5d ago [c1a8f7]
+    ● "Initial CAD upload: spur gear pair 4-stage" 1wk ago [d4b9c2]
+    JetBrains Mono hash codes, monospace timestamps
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 4:  /simforge  — MODULE 2 (Vercel Interface)
+─────────────────────────────────────────────────────────────────────────────
+
+CONCEPT:
+  This is the simulation pipeline — each analysis run is a deployment
+  event. The Vercel metaphor maps perfectly to mechanical analysis:
+
+  Software DevOps          →  Mech SimForge
+  ─────────────────────────────────────────
+  Build                    →  Model Import + Mesh Generation
+  Install Dependencies     →  Material Property Assignment
+  Unit Tests               →  Boundary Condition Validation
+  Integration Tests        →  Solver Convergence Check
+  Deploy                   →  Result Certification + Badge Mint
+  CDN Distribution         →  NFT Credential Global Delivery
+
+OVERVIEW PAGE  /simforge:
+
+  HEADER:
+    "SimForge — Analysis Pipeline"
+    Sub: "Every simulation is a deployment. Watch your analysis build."
+    Right: `▶ Run New Analysis` (orange button with Cpu icon)
+
+  PIPELINE STATS ROW (4 mini cards):
+    Total Runs: 63 | Pass Rate: 76% | Avg Score: 81/100 | Avg SF: 2.7x
+
+  DEPLOYMENT HISTORY TABLE (Vercel-style):
+    Columns: Status | Project | Type | Score | Safety Factor | Duration | Date | Action
+
+    ● SAFE     spur-gear-assembly   FEA Structural  89/100  SF: 2.84  4.2s  1d ago  [Inspect]
+    ● CRITICAL bracket-mount-v1     FEA Structural  31/100  SF: 0.87  3.8s  2d ago  [Debug]
+    ● WARN     pipe-bend-flow       CFD Internal    74/100  ΔP: +12%  6.1s  2d ago  [Review]
+    ● SAFE     gear-train-4stage    Kinematics      92/100  η: 94%    2.9s  3d ago  [Inspect]
+    ● SAFE     cooling-fin-array    Thermal FEA     87/100  ΔT: 38°C  5.5s  4d ago  [Inspect]
+    ● FAILED   cam-follower-jump    Kinematics      28/100  —         2.3s  5d ago  [Debug]
+
+  Filter tabs: All | Safe | Critical | Warning | Running
+
+SIMULATION RUN PAGE  /simforge/:runId:
+
+  ════════════════════════════════════════════════════════════════════
+  THIS IS THE SHOWPIECE PAGE — THE DEFINING EXPERIENCE OF THE APP.
+  More detail, more interactivity, more polish than any other page.
+  ════════════════════════════════════════════════════════════════════
+
+  HEADER BAR:
+    ✅ SAFE  ·  spur-gear-assembly  ·  89/100  ·  SF: 2.84
+    Started: 3:22:08 PM · Duration: 4.2s · Analysis: FEA Structural
+    Material: AISI 1045 Steel · Load: 450 N·m Torque
+    Tabs: [ Analysis Log | Stress Map | Score Report | Raw Data ]
+
+  ── ANALYSIS LOG TAB (default) ────────────────────────────────────
+
+  PIPELINE STAGE BAR:
+    7 stage pills with connecting line:
+    [1 Init] → [2 Import] → [3 Mesh] → [4 Boundary] →
+    [5 Solve] → [6 Results] → [7 Certify]
+    Each pill: grey = pending, amber = running (spinning dot),
+               green = complete
+    Animates forward as the log streams in below.
+
+  FULL-HEIGHT TERMINAL LOG (streams in line by line, 160ms/line):
+
+    ─── Stage 1: Initialization ───────────────────────────────────
+    [15:22:08.001] ✓ Project loaded: spur-gear-assembly
+    [15:22:08.032] ✓ Analysis type: FEA — Structural Static
+    [15:22:08.061] ✓ Challenge template: FEA_GEAR_003 loaded
+    [15:22:08.089] ✓ CIE engine v2.4.1 initialized
+
+    ─── Stage 2: CAD Import & Geometry Processing ─────────────────
+    [15:22:08.120] → Importing CAD model: assembly_v3.step
+    [15:22:08.280] ✓ Geometry imported: 2 solids, 47 faces, 89 edges
+    [15:22:08.320]   Bounding box: 148mm × 62mm × 62mm
+    [15:22:08.355] → Checking geometry for defects...
+    [15:22:08.410] ✓ No degenerate faces found
+    [15:22:08.445] ✓ No self-intersections detected
+    [15:22:08.480] ✓ Volume integrity check: PASSED
+                     Pinion volume:  98,432 mm³
+                     Wheel volume:   312,188 mm³
+
+    ─── Stage 3: Material Assignment ──────────────────────────────
+    [15:22:08.510] → Applying material: AISI 1045 Steel
+    [15:22:08.548]   Young's Modulus (E):        205,000 MPa
+    [15:22:08.560]   Poisson's Ratio (ν):        0.29
+    [15:22:08.572]   Yield Strength (Sy):        530 MPa
+    [15:22:08.584]   Ultimate Tensile Str. (Su): 625 MPa
+    [15:22:08.596]   Density (ρ):                7,850 kg/m³
+    [15:22:08.610] ✓ Material properties assigned to both bodies
+
+    ─── Stage 4: Auto-Meshing ─────────────────────────────────────
+    [15:22:08.640] → Initializing adaptive meshing engine
+    [15:22:08.720] → Target element size: 2.0 mm (global)
+    [15:22:08.810] → Refinement zones: gear root fillet (0.5 mm)
+                                        contact patches (0.8 mm)
+    [15:22:09.120] ✓ Mesh generation complete
+                     Total elements:  42,800 (tetrahedral C3D4)
+                     Total nodes:     64,200
+                     Root fillet mesh: 8,400 elements (refined)
+    [15:22:09.150] → Running mesh quality checks...
+    [15:22:09.180]   Jacobian Ratio:         0.92  (threshold: >0.7) ✓
+    [15:22:09.195]   Aspect Ratio Max:       4.2   (threshold: <10)  ✓
+    [15:22:09.210]   Skewness Max:           0.41  (threshold: <0.9) ✓
+    [15:22:09.230] ✓ Mesh quality: ACCEPTABLE (0 distorted elements)
+
+    ─── Stage 5: Boundary Conditions ──────────────────────────────
+    [15:22:09.260] → Applying boundary conditions
+    [15:22:09.310]   Fixed constraint: Wheel bore (all DOF fixed)
+    [15:22:09.350]   Applied torque:   450 N·m on pinion shaft
+    [15:22:09.385]   Contact pair:     Pinion tooth ↔ Wheel tooth
+    [15:22:09.420]   Contact type:     Frictionless (μ = 0.10)
+    [15:22:09.450] ✓ Boundary conditions verified — No underconstrained DOF
+
+    ─── Stage 6: FEA Solver — Static Structural ───────────────────
+    [15:22:09.480] → Launching sparse direct solver (PARDISO)
+    [15:22:09.500] → System: 192,600 DOF · 3 load steps
+    [15:22:09.530]   Step 1/3: Load 150 N·m — Iter 15 — Res: 8.2e-4 ✓
+    [15:22:09.620]   Step 2/3: Load 300 N·m — Iter 22 — Res: 4.1e-5 ✓
+    [15:22:09.750]   Step 3/3: Load 450 N·m — Iter 47 — Res: 2.1e-6 ✓
+    [15:22:09.780] ✓ CONVERGED at iteration 47  (residual: 2.1e-6)
+
+    ─── Stage 7: Results Extraction ───────────────────────────────
+    [15:22:09.810] → Extracting von Mises stress field...
+    [15:22:09.850]   Peak von Mises Stress:     187.4 MPa
+    [15:22:09.865]   Location:                  Gear root fillet
+    [15:22:09.880]   Max Displacement:          0.043 mm
+    [15:22:09.895]   Reaction Force (bore):     6,842 N
+    [15:22:09.910] → Computing safety factor...
+    [15:22:09.930]   Safety Factor (SF):        530 / 187.4 = 2.84 ✅ SAFE
+    [15:22:09.945]   (Threshold: SF ≥ 1.5 → SAFE, SF 1.0–1.5 → WARN, SF<1.0→FAIL)
+    [15:22:09.960] → Contact pressure at tooth tip: 412 MPa — nominal ✓
+    [15:22:09.975] → Checking against challenge acceptance criteria...
+    [15:22:09.990]   SF ≥ 1.5:                  2.84  ✓
+    [15:22:10.005]   Max stress ≤ 0.9 × Sy:     187.4 ≤ 477 MPa ✓
+    [15:22:10.020]   Convergence achieved:       Res 2.1e-6  ✓
+    [15:22:10.035]   Mesh quality Jacobian ≥0.7: 0.92  ✓
+    [15:22:10.050] ✓ Stage 7 complete — All acceptance criteria PASSED
+
+    ─── Stage 8: Scoring & Certification ──────────────────────────
+    [15:22:10.080] → Computing performance score
+    [15:22:10.100]   Geometry Validity:         20/20  ████████████ 100%
+    [15:22:10.115]   Mesh Quality:              18/20  ███████████░  90%
+    [15:22:10.130]   Boundary Conditions:       20/20  ████████████ 100%
+    [15:22:10.145]   Solver Convergence:        19/20  ███████████░  95%
+    [15:22:10.160]   Safety Factor Margin:      12/20  ███████░░░░░  60%
+                     ⚠ SF could improve with optimized root profile
+    [15:22:10.175] → Total Score: 89/100
+    [15:22:10.195] → Certifying on Talent Forge CIE ledger
+    [15:22:10.220] ✓ Score cryptographically signed: sha256:d7a3f1...
+    [15:22:10.250] → Minting NFT Badge: "Gear FEA Analysis — Verified"
+    [15:22:10.380] ✓ Badge minted on Polygon PoS: 0x4c2b...f89a
+    [15:22:10.400] → TFES score updated: 82 → 86 (+4 points)
+    [15:22:10.420] → +320 XP added to Raj Kumar
+    [15:22:10.440] ✓ Portfolio updated: raj-kumar-mech.talentforge.io
+
+    ─────────────────────────────────────────────────────────────────
+    ✅  ANALYSIS COMPLETE — SAFE  ·  Score: 89/100  ·  SF: 2.84  ·  4.2s
+    ─────────────────────────────────────────────────────────────────
+
+  ── STRESS MAP TAB ────────────────────────────────────────────────
+
+  TWO-PANEL VISUALIZATION:
+
+  Top panel — FEA Stress Map (SVG, ~320px height):
+    Dark blueprint background (--bg-blueprint)
+    Render a 2D cross-sectional view of a gear tooth profile using SVG:
+
+    The SVG gear tooth shape shows:
+      ROOT FILLET ZONE (bottom of tooth):
+        fill: #FF0000 (red) — maximum stress 187.4 MPa
+        This is the smallest/curved area where tooth meets gear body
+      TOOTH INVOLUTE FLANK:
+        fill: gradient orange→yellow (#FF6B00 → #FFCC00)
+        Stress 80–140 MPa range
+      TOOTH TIP:
+        fill: #00FF88 (green) — contact zone stress
+        Stress 30–60 MPa
+      GEAR HUB / BODY:
+        fill: #0080FF (blue) — minimal stress zone
+        Stress < 20 MPa
+
+    Annotations overlay:
+      Arrow leader line → "Max: 187.4 MPa" label (white, monospace)
+      Arrow leader line → "Min: 8.3 MPa" label (white, monospace)
+      Arrow leader line → "Contact: 412 MPa" label (amber, monospace)
+
+    RIGHT SIDE — Color scale legend (vertical gradient bar):
+      200+ MPa  ████ #FF0000
+      150 MPa   ████ #FF6B00
+      100 MPa   ████ #FFAA00
+       50 MPa   ████ #FFFF00
+       20 MPa   ████ #00FF88
+        0 MPa   ████ #0080FF
+      Labels: JetBrains Mono, right-aligned
+
+    DISPLACEMENT OVERLAY TOGGLE (checkbox):
+      "Show Displacement" → overlays exaggerated deformation arrows
+      Arrows point in direction of max displacement (0.043mm)
+      Scaled 200x for visibility, labeled "×200 scale"
+
+  Bottom analysis panel (4 columns):
+    Col 1 — Stress Summary:
+      "Peak Stress: 187.4 MPa" — --text-fail
+      "Location: Root Fillet" — monospace
+      "Yield Strength: 530 MPa" — --text-value
+      "Margin: 342.6 MPa remaining" — --text-pass
+
+    Col 2 — Safety Factor:
+      "SF = 2.84 ✅ SAFE" — large green
+      "Threshold: SF ≥ 1.5"
+      "Status: 89.3% safety margin" — green bar
+
+    Col 3 — Displacement:
+      "Max Displacement: 0.043 mm"
+      "Location: Tooth tip"
+      "Within tolerance: ✅ (<0.1 mm limit)"
+
+    Col 4 — Mesh Info:
+      "Elements: 42,800"
+      "Nodes: 64,200"
+      "Jacobian: 0.92 ✅"
+      "Convergence: 2.1e-6 ✅"
+
+  SECOND VISUALIZATION — CFD Flow Map (for CFD analysis runs):
+    (show only when analysis type = CFD)
+    Dark panel with animated SVG streamlines:
+      Pipe cross-section outline in grey
+      Fluid streamlines animated with CSS motion-path:
+        - Center streamlines: fast, red (#FF4444), wide arrows
+        - Mid-radius: medium, blue (#44AAFF), medium arrows
+        - Wall region: slow, light blue (#AADDFF), thin arrows
+      Pressure contour regions as semi-transparent fills:
+        Inlet high-pressure zone: orange tint
+        Outlet low-pressure zone: blue tint
+      Labels: "Vmax: 4.2 m/s" · "Vavg: 2.8 m/s" · "ΔP: 1,840 Pa"
+    Velocity profile chart:
+      Recharts AreaChart showing parabolic velocity distribution
+      X: radius position 0→R · Y: velocity 0→Vmax
+      Parabolic curve (laminar / turbulent selectable)
+
+  ── SCORE REPORT TAB ──────────────────────────────────────────────
+
+  Title: "Detailed Performance Breakdown"
+
+  Horizontal bar chart (Recharts, orange bars):
+    Geometry Validity        100/100  ████████████████████  100%
+    Mesh Quality              90/100  ██████████████████░░   90%
+    Boundary Conditions      100/100  ████████████████████  100%
+    Solver Convergence        95/100  ███████████████████░   95%
+    Safety Factor Margin      60/100  ████████████░░░░░░░░   60%
+
+  AI FEEDBACK CARDS:
+    ✅ "Excellent mesh refinement at the root fillet zone.
+        Your 0.5mm local refinement captured stress concentration
+        accurately — Jacobian of 0.92 is well above threshold."
+    ✅ "Boundary conditions are correctly applied — no rigid body
+        modes detected. Fixed bore constraint is appropriate."
+    ⚠️  "Safety factor of 2.84 is safe but could be improved.
+         Consider profile-shifted gear geometry or undercut
+         correction to reduce root stress by ~15–20%."
+    💡 "Tip: Try increasing module from 2mm to 2.5mm on the
+         pinion to improve bending strength at root fillet."
+
+  "Improve Design and Re-Deploy →" orange button
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 5:  /mechedge  — MODULE 3 (Cloudflare Interface)
+─────────────────────────────────────────────────────────────────────────────
+
+CONCEPT:
+  The analytics and global distribution layer. Cloudflare metaphor:
+
+  Cloudflare Feature      →  MechEdge Equivalent
+  ────────────────────────────────────────────────
+  Traffic Analytics       →  Simulation Performance Trends
+  DDoS Protection         →  Credential Shield (fraud detection)
+  Cache Hit Rate          →  Challenge Pass Rate
+  Edge Locations          →  Global Employer Verification Network
+  SSL Certificates        →  NFT Skill Credentials
+  Firewall Rules          →  Academic Integrity Enforcement
+  Analytics Dashboard     →  FEA/CFD Performance Analytics
+
+HEADER ROW:
+  "MechEdge  ·  raj-kumar-mech"
+  Sub: "Your engineering performance. Globally distributed. Employer-ready."
+  Chips: ● Active Profile · 8 Credentials · 63 Simulations · Last run: 1h ago
+
+OVERVIEW METRICS (4-stat Cloudflare header):
+  ┌──────────────┬────────────────┬──────────────┬──────────────┐
+  │ TFES Score   │  Simulations   │ Avg Safety   │ Profile Views│
+  │   86/100     │     63         │   Factor 2.7x│     347      │
+  │  +4 ↑ week  │ 17 this month  │ ↑ from 2.4x  │ 52 today     │
+  └──────────────┴────────────────┴──────────────┴──────────────┘
+
+PERFORMANCE TREND CHART (Recharts AreaChart, Cloudflare-style):
+  Title: "Analysis Score Trend — Last 30 Days"
+  Area fill: orange gradient (solid at line, fades to transparent)
+  X: dates (last 30 days)
+  Y: score 0–100
+  Hover: date + score + analysis type + safety factor
+  7-day moving average: steel blue dashed line overlay
+  Toggles: [ 7D | 30D | 90D | All Time ]
+
+SAFETY FACTOR HISTORY CHART (Recharts LineChart):
+  Title: "Safety Factor History"
+  Primary line: --accent-orange (SF values)
+  Reference lines:
+    Red dashed at SF = 1.0 (label: "FAILURE ZONE")
+    Amber dashed at SF = 1.5 (label: "MINIMUM SAFE")
+    Green dashed at SF = 2.5 (label: "INDUSTRY TARGET")
+  Background zones:
+    Red zone: SF 0–1.0 — rgba(239,68,68,0.05) fill
+    Amber zone: SF 1.0–1.5 — rgba(251,191,36,0.05) fill
+    Green zone: SF 1.5+ — rgba(34,197,94,0.05) fill
+
+DOMAIN COMPETENCY RADAR (Recharts RadarChart):
+  Title: "Engineering Competency Map"
+  6 axes:
+    FEA Structural | CFD Flow | CAD Modelling
+    Kinematics | Manufacturing | Thermal
+  Two data series:
+    - User (orange fill, 0.3 opacity, orange stroke)
+    - Domain Average (grey dashed line)
+  Values 0–100 per axis
+
+SIMULATION DOMAIN TABLE:
+  Title: "Performance by Domain"
+  Columns: Domain | Attempts | Best | Avg | Best SF | Status | Action
+
+  ⚙️ FEA Structural  | 17 | 96/100 | 87/100 | 3.42 | ✅ Verified  | [Advanced]
+  🌊 CFD Flow        |  9 | 74/100 | 71/100 | —    | ⚠️ Progress  | [Continue]
+  📐 CAD Modelling   | 12 | 91/100 | 85/100 | —    | ✅ Verified  | [Deepen]
+  🔄 Kinematics      |  8 | 92/100 | 83/100 | —    | ✅ Verified  | [Deepen]
+  🏭 Manufacturing   |  4 | 78/100 | 76/100 | —    | ⭕ Started   | [Start]
+  🌡️ Thermal         | 13 | 87/100 | 82/100 | 4.1  | ✅ Verified  | [Advanced]
+
+CREDENTIAL WALL (NFT Badge grid, 3-column):
+
+  Badge Card:
+  ┌─────────────────────────────────────────────┐
+  │             ⚙️                              │
+  │   FEA Structural — Verified                │
+  │   ─────────────────────────────────────    │
+  │   Best Score: 96/100 · Expert Level        │
+  │   Avg Safety Factor: 3.42x                 │
+  │   Issued: 18 Jan 2025                      │
+  │   Blockchain: Polygon PoS                  │
+  │   Token: 0x4c2b...f89a                     │
+  │   ─────────────────────────────────────    │
+  │   [ 🔗 View on Chain ] [ 📤 Share ]        │
+  └─────────────────────────────────────────────┘
+  Hover: orange glow ring
+  Border: 1px --border-default
+  On hover: border-color --accent-orange + shadow-glow-orange
+
+CREDENTIAL SHIELD (anti-fraud verification panel):
+  Title: "Credential Shield — Integrity Verification"
+  Sub: "Every credential is verified by the Computational Informatics
+        Engine — mesh quality checked, convergence confirmed,
+        boundary conditions validated. No human bias."
+  Status: ● All 8 credentials VERIFIED · Last integrity audit: 2h ago
+  Three shield rows:
+    🔐 Cryptographic Integrity    8/8 credentials valid on Polygon
+    🤖 CIE Simulation Verified    8/8 auto-graded by analysis engine
+    ⛓  On-Chain Provenance        8/8 minted with tamper-proof hash
+
+EMPLOYER VERIFICATION PANEL:
+  Title: "Employer Access"
+  URL: talent-forge.io/verify/raj-kumar-mech
+  [Copy Link] [Generate QR Code]
+  Recent verifications:
+    👁 Tata Motors R&D viewed your FEA profile · 4h ago
+    👁 Mahindra Engineering verified Structural badge · 1d ago
+    👁 L&T Heavy Engineering viewed your portfolio · 2d ago
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 6:  /challenges/:id  — CHALLENGE WORKSPACE
+─────────────────────────────────────────────────────────────────────────────
+
+LAYOUT:
+  Left panel (Brief, 280px) + Center panel (Workspace, flex)
+  + Right panel (Output, 320px)
+
+LEFT PANEL — CHALLENGE BRIEF:
+  Challenge ID: FEA-STR-007 (JetBrains Mono, orange)
+  Difficulty: ● Advanced
+  Domain: ⚙️ FEA · Structural Analysis
+
+  Title: "FEA Analysis of a Cantilever Beam under Point Load"
+  ─────────────────────────────────────────────────────────
+  Objective:
+    "Perform a static structural FEA of a steel cantilever
+     beam (200mm × 25mm × 25mm cross-section) subjected to
+     a 500 N point load at the free end. Validate against
+     analytical Euler-Bernoulli beam theory."
+
+  Given Specifications:
+    Material:       AISI 304 Stainless Steel
+    Beam Length:    200 mm
+    Cross-Section:  25mm × 25mm (square)
+    Load:           500 N (point, free end, vertical)
+    Constraint:     Fixed wall (all DOF locked, fixed end)
+
+  Acceptance Criteria:
+    ✓ Max displacement ≤ 2.0 mm (Euler-Bernoulli: 1.84 mm)
+    ✓ Max von Mises Stress ≤ 180 MPa (analytical: 153.6 MPa)
+    ✓ Safety Factor ≥ 1.5
+    ✓ Mesh Jacobian ≥ 0.70
+    ✓ Convergence residual ≤ 1e-5
+    ✓ Displacement error vs analytical ≤ 10%
+
+  Analytical Reference (shown for learning):
+    δmax = PL³/3EI = 500×0.2³/(3×193e9×3.255e-8) = 1.84 mm
+    σmax = PL·c/I = 500×0.2×0.0125/3.255e-8 = 153.6 MPa
+
+  Reward:
+    320 XP · ₹9,500 · "Structural Analysis Pro" NFT Badge
+
+  Time Remaining: 3d 9h 14m (countdown timer, monospace)
+
+CENTER PANEL — WORKSPACE:
+  Tabs: [ Model Setup | Material | Boundary Conditions | Notes ]
+
+  MODEL SETUP TAB:
+    Pre-rendered CAD model viewer (SVG isometric view):
+      Cantilever beam in 3D isometric perspective:
+        Grey solid rectangle (beam body)
+        Orange dashed lines for constraint face (fixed end)
+        Red arrow at free end: "500 N ↓" load indicator
+        Blue hatching on fixed end: "FIXED — All DOF"
+        Dimension lines: 200mm (length), 25mm (cross-section)
+
+    Model Configuration Panel (below viewer):
+      ┌─────────────────────────────────────────────────┐
+      │  GEOMETRY PARAMETERS                            │
+      │  Length (L):        [200      ] mm              │
+      │  Width (W):         [25       ] mm              │
+      │  Height (H):        [25       ] mm              │
+      │  ─────────────────────────────────────────────  │
+      │  MESH SETTINGS                                  │
+      │  Global Element Size:  [2.0    ] mm             │
+      │  Refinement at BC:     [✅ Yes ]                │
+      │  Mesh Type:            [Tetrahedral ▾]          │
+      │  ─────────────────────────────────────────────  │
+      │  Preview mesh count: ~8,200 elements (estimated)│
+      └─────────────────────────────────────────────────┘
+
+  MATERIAL TAB:
+    Material selector dropdown: [AISI 304 Stainless Steel ▾]
+    Pre-filled material card:
+      ┌──────────────────────────────────────────────────┐
+      │  AISI 304 Stainless Steel                        │
+      │  ─────────────────────────────────────────────── │
+      │  Young's Modulus:     193,000 MPa               │
+      │  Poisson's Ratio:     0.29                       │
+      │  Yield Strength:      215 MPa                    │
+      │  Ultimate Strength:   505 MPa                    │
+      │  Density:             8,000 kg/m³                │
+      │  Thermal Expansion:   17.2 × 10⁻⁶ /°C          │
+      └──────────────────────────────────────────────────┘
+    [Confirm Material] green button
+
+  BOUNDARY CONDITIONS TAB:
+    Two-column form:
+      Fixed Constraint:
+        Face: [Fixed End Face ▾]
+        DOF: [All Fixed (Encastre) ▾]
+        [✅ Applied]
+
+      Applied Load:
+        Type: [Force ▾]
+        Location: [Free End Vertex ▾]
+        Direction: [−Y (Vertical Down) ▾]
+        Magnitude: [500] N
+        [✅ Applied]
+
+    Summary: "2 boundary conditions confirmed. System is
+               fully constrained. No rigid body modes expected."
+    [✅ Ready to Simulate]
+
+RIGHT PANEL — OUTPUT:
+
+  MODEL PREVIEW (before simulation):
+    Isometric SVG of beam with applied BC arrows visible
+    Fixed end: orange hatching
+    Load arrow: red downward at free end
+
+  AFTER "RUN ANALYSIS" IS PRESSED:
+    Panel transitions through stages with animated loading:
+
+    Stage 1/5 — Meshing:
+      "⟳ Generating mesh..." (amber spinner)
+      Progress bar fills: "Meshing: 8,200 elements..."
+
+    Stage 2/5 — Boundary Conditions:
+      "⟳ Applying constraints and loads..."
+
+    Stage 3/5 — Solving:
+      "⟳ Solver running — Iteration 12..."
+      Iteration counter animates upward
+
+    Stage 4/5 — Results:
+      FEA stress map SVG animates in:
+        Beam shape with heat map:
+          Fixed end root: red/orange (max stress)
+          Mid-span: yellow/green
+          Free end: green/blue (low stress near load point)
+        Displacement ghost overlay (dashed blue outline
+        showing deformed shape, exaggerated ×100)
+
+    Stage 5/5 — Score:
+      Score badge: "87/100" appears with Framer Motion bounce
+      SF: "2.12 ✅ SAFE" in green
+
+  AI FEEDBACK (terminal style after completion):
+    > "Fixed end constraint correctly applied ✓"
+    > "Mesh Jacobian 0.89 — well above 0.7 threshold ✓"
+    > "Max displacement 1.97mm — within 10% of analytical 1.84mm ✓"
+    > "⚠ Stress at fixed corner: 192MPa slightly above theoretical"
+    > "Tip: Add mesh refinement at fixed face corners for accuracy"
+
+  BUTTONS:
+    [↩ Adjust Setup]   [📤 Submit Final →]
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 7:  /portfolio/:username  — PUBLIC PORTFOLIO (no login required)
+─────────────────────────────────────────────────────────────────────────────
+
+URL:  talent-forge.io/verify/raj-kumar-mech
+
+HEADER:
+  ⚙️ VERIFIED ENGINEERING PORTFOLIO (green shield badge)
+  Avatar (orange circle "RK") + "Raj Kumar — Mechanical Engineer"
+  "Expert Tier 🟠 · Coimbatore, Tamil Nadu"
+  TFES Score: 86/100 (large circular SVG gauge, orange fill)
+
+  Stats strip:
+  63 Simulations  |  8 NFT Badges  |  Avg SF: 2.7x  |  ₹1,48,000 Earned
+
+  Sub note (italic, monospace):
+  "All simulations verified by Talent Forge Computational Informatics
+   Engine. Mesh quality, convergence, and safety factors auto-graded."
+
+DOMAIN COMPETENCY RADAR + TABLE
+  (same as MechEdge section above)
+
+BEST FEA RUNS (5 highlight cards):
+  Each: project name + analysis type + score badge + SF value
+        + date + "View Report →" link
+
+NFT CREDENTIAL WALL
+  All 8 badges with Polygon verification links
+
+DESIGN TIMELINE:
+  Vertical chronological timeline:
+    Jan 2025 — "FEA Structural" badge earned (Score: 96/100, SF: 3.42)
+    Dec 2024 — Gear assembly analysis — ₹22,000 micro-project completed
+    Nov 2024 — "CAD Modelling" badge earned (Score: 91/100)
+    Oct 2024 — First simulation: Cantilever Beam FEA (Score: 87/100)
+
+EMPLOYER CONTACT:
+  "Interested in Raj's profile?"
+  `Contact via Talent Forge →` (logs employer interest)
+
+─────────────────────────────────────────────────────────────────────────────
+PAGE 8:  /leaderboard  — GLOBAL MECHANICAL RANKINGS
+─────────────────────────────────────────────────────────────────────────────
+
+HEADER:
+  "Mechanical Engineering Global Leaderboard"
+  Sub: "Rankings based on simulation accuracy, safety factors,
+        and design iteration quality."
+  Domain Tabs: Overall | FEA | CFD | CAD | Kinematics | Thermal
+  Filter: All India | Tamil Nadu | Tier 2 Cities | By Institute
+
+PODIUM (top 3 — large visual):
+  🥇 Raj M. — 16,400 XP — Master — SF avg: 3.1x — 11 badges
+  🥈 Divya K. — 14,200 XP — Expert — SF avg: 2.9x — 9 badges
+  🥉 Arjun T. — 12,900 XP — Expert — SF avg: 2.7x — 8 badges
+
+FULL RANKINGS TABLE:
+  Rank | Name | City | Tier | XP | TFES | Avg SF | Top Domain | Badges
+  Color: highlight current user row in orange tint
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  TECHNICAL REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Stack:
+  Framework:     React 18 + TypeScript (Vite)
+  Styling:       Tailwind CSS dark mode + CSS custom properties
+  Routing:       React Router v6
+  Animation:     Framer Motion (page transitions, score reveals)
+  Charts:        Recharts (area, bar, line, radar, reference lines)
+  Icons:         Lucide React
+  Toast:         React Hot Toast
+  State:         React Context + useState/useReducer
+
+Critical Visualizations (all built with SVG — no external chart libs):
+
+  1. FEA STRESS MAP (SVG heat map):
+     Render a 2D gear tooth profile or beam cross-section as SVG
+     <path> elements. Fill zones with the stress color spectrum.
+     Use SVG <defs><linearGradient> for smooth color transitions.
+     Add <text> annotation labels and <line> leader lines.
+
+  2. CFD FLOW MAP (animated SVG streamlines):
+     SVG <path> elements for pipe cross-section outline.
+     Animated streamlines using CSS:
+       stroke-dasharray: 12 4;
+       animation: flowDash 1.5s linear infinite;
+       @keyframes flowDash { to { stroke-dashoffset: -16; } }
+     Multiple streamlines at different radii with speed-coded colors.
+
+  3. CANTILEVER DEFORMATION (SVG):
+     Straight beam SVG path (undeformed, grey).
+     Deformed beam path (dashed blue outline, cubic Bezier curve
+     approximating cantilever deflection shape δ = PL³/3EI).
+     Animated with Framer Motion path interpolation on result reveal.
+
+  4. ANIMATED TERMINAL LOG (SimForge run page):
+     const [logLines, setLogLines] = useState([]);
+     useEffect(() => {
+       let i = 0;
+       const timer = setInterval(() => {
+         setLogLines(prev => [...prev, ALL_LOG_LINES[i]]);
+         i++;
+         if (i >= ALL_LOG_LINES.length) clearInterval(timer);
+       }, 160);
+       return () => clearInterval(timer);
+     }, []);
+     Auto-scroll terminal to bottom as new lines appear:
+       useEffect(() => { termRef.current?.scrollIntoView() }, [logLines]);
+
+  5. STAGE PIPELINE PROGRESS BAR:
+     7 connected stage pills. As each stage's log lines complete,
+     the corresponding pill animates: grey → amber (spinning) → green.
+     Track via stageThresholds array mapped to log line indices.
+
+  6. CONTRIBUTION HEATMAP (CircuitHub / DesignVault):
+     Pure SVG: 52 columns × 7 rows of <rect> elements.
+     Each: width=12, height=12, rx=2, fill based on activity count.
+     Hover: <title> tooltip with date + count.
+
+  7. SAFETY FACTOR GAUGE:
+     SVG arc gauge (like a speedometer). Arc from 0→3.5 SF range.
+     Fill color changes: red (SF<1.0), amber (1.0–1.5), green (1.5+).
+     Large text in center: current SF value.
+
+Mock Data (mockData.ts):
+
+  export const simulationRuns = [
+    { id:"run_001", project:"spur-gear-assembly",
+      analysis:"FEA Structural", status:"SAFE", score:89,
+      safetyFactor:2.84, duration:"4.2s", timestamp:"1d ago",
+      material:"AISI 1045 Steel", load:"450 N·m Torque",
+      stages:{ geometry:100, mesh:90, boundary:100,
+               convergence:95, sfMargin:60 } },
+    { id:"run_002", project:"bracket-mount-v1",
+      analysis:"FEA Structural", status:"CRITICAL", score:31,
+      safetyFactor:0.87, duration:"3.8s", timestamp:"2d ago",
+      material:"Aluminium 6061", load:"2,400 N Axial",
+      stages:{ geometry:80, mesh:60, boundary:75,
+               convergence:45, sfMargin:0 } },
+    { id:"run_003", project:"pipe-bend-flow",
+      analysis:"CFD Internal", status:"WARN", score:74,
+      pressureDrop:"1,840 Pa", velocityMax:"4.2 m/s",
+      duration:"6.1s", timestamp:"2d ago",
+      stages:{ geometry:90, mesh:85, boundary:80,
+               convergence:70, accuracy:65 } },
+    { id:"run_004", project:"gear-train-4stage",
+      analysis:"Kinematics", status:"SAFE", score:92,
+      efficiency:"94%", velocityRatio:"1:16",
+      duration:"2.9s", timestamp:"3d ago" },
+    { id:"run_005", project:"cooling-fin-array",
+      analysis:"Thermal FEA", status:"SAFE", score:87,
+      deltaT:"38°C", safetyFactor:4.1, duration:"5.5s",
+      timestamp:"4d ago", material:"Aluminium 1060" }
+  ]
+
+  export const challenges = [
+    { id:"FEA-STR-007",
+      title:"FEA of Cantilever Beam under Point Load",
+      domain:"FEA Structural", difficulty:"Advanced",
+      xp:320, reward:"₹9,500", badge:"Structural Analysis Pro",
+      timeLimit:"5 days",
+      material:"AISI 304 Stainless Steel",
+      load:"500 N point load at free end",
+      criteria: {
+        maxDisplacement: 2.0,    // mm
+        maxStress: 180,          // MPa
+        minSafetyFactor: 1.5,
+        minJacobian: 0.70,
+        convergenceResidual: 1e-5,
+        analyticalDisp: 1.84,    // mm (Euler-Bernoulli)
+        analyticalStress: 153.6  // MPa
+      }},
+    { id:"CFD-INT-003",
+      title:"Laminar Flow Through a 90° Pipe Elbow",
+      domain:"CFD Flow", difficulty:"Intermediate",
+      xp:280, reward:"₹8,000", badge:"CFD Flow Verified",
+      timeLimit:"7 days",
+      fluid:"Water (20°C)", inletVelocity:"2.0 m/s",
+      pipeRadius:"25 mm", elbowRadius:"75 mm",
+      criteria: {
+        maxPressureDrop: 2500,   // Pa
+        velocityProfileMatch: 85, // % accuracy
+        turbulenceModel: "k-ε or k-ω",
+        reynoldsNumber: 50000
+      }},
+    { id:"KIN-GEA-002",
+      title:"Velocity Analysis of a 4-Bar Linkage",
+      domain:"Kinematics", difficulty:"Intermediate",
+      xp:240, reward:"₹7,000", badge:"Mechanism Design",
+      timeLimit:"4 days",
+      linkLengths:[40, 120, 100, 80], // mm: ground/crank/coupler/output
+      inputSpeed:120, // rpm
+      criteria: {
+        velocityAccuracy: 90, // % vs analytical
+        accelerationAccuracy: 85,
+        transmissionAngle: { min: 40, max: 140 } // degrees
+      }},
+    { id:"FEA-THM-001",
+      title:"Thermal Stress in a Bimetallic Strip",
+      domain:"Thermal FEA", difficulty:"Advanced",
+      xp:350, reward:"₹11,000", badge:"Thermal Analysis Expert",
+      timeLimit:"6 days",
+      materials:["Copper (C11000)", "AISI 304 Steel"],
+      temperatureDelta:80, // °C above reference
+      stripDimensions:"200mm × 25mm × 2mm each layer",
+      criteria: {
+        deflectionAccuracy: 90, // % vs analytical bimetallic formula
+        interfaceStressCheck: true,
+        maxStress: 250 // MPa
+      }},
+    { id:"MFG-CNC-001",
+      title:"CNC Process Planning for a Bracket Component",
+      domain:"Manufacturing", difficulty:"Beginner",
+      xp:180, reward:"₹5,000", badge:"Manufacturing Process",
+      timeLimit:"3 days",
+      material:"Aluminium 6061-T6",
+      features:["pocket","counterbore","chamfer","slot"],
+      criteria: {
+        operationSequenceCorrect: true,
+        toolSelectionValid: true,
+        feedRateRange: [100, 800], // mm/min
+        surfaceFinishTarget: 1.6   // Ra µm
+      }}
+  ]
+
+  export const mechLogLines = [
+    { time:"15:22:08.001", type:"success",
+      text:"Project loaded: spur-gear-assembly" },
+    { time:"15:22:08.032", type:"success",
+      text:"Analysis type: FEA — Structural Static" },
+    { time:"15:22:08.280", type:"success",
+      text:"Geometry imported: 2 solids, 47 faces, 89 edges" },
+    { time:"15:22:08.355", type:"info",
+      text:"→ Checking geometry for defects..." },
+    { time:"15:22:08.480", type:"success",
+      text:"Volume integrity check: PASSED" },
+    { time:"15:22:08.548", type:"value",
+      text:"Young's Modulus (E): 205,000 MPa" },
+    { time:"15:22:08.596", type:"value",
+      text:"Yield Strength (Sy): 530 MPa" },
+    { time:"15:22:09.120", type:"success",
+      text:"Mesh complete — 42,800 elements, 64,200 nodes" },
+    { time:"15:22:09.180", type:"value",
+      text:"Jacobian Ratio: 0.92 (threshold: >0.7) ✓" },
+    { time:"15:22:09.450", type:"success",
+      text:"Boundary conditions verified — No underconstrained DOF" },
+    { time:"15:22:09.750", type:"success",
+      text:"Step 3/3: Load 450 N·m — Iter 47 — Res: 2.1e-6 ✓" },
+    { time:"15:22:09.930", type:"value",
+      text:"Safety Factor (SF): 530 / 187.4 = 2.84 ✅ SAFE" },
+    { time:"15:22:10.175", type:"total",
+      text:"Total Score: 89/100" },
+    { time:"15:22:10.380", type:"success",
+      text:"Badge minted on Polygon PoS: 0x4c2b...f89a" },
+    { time:"15:22:10.440", type:"success",
+      text:"✅ ANALYSIS COMPLETE — SAFE · Score: 89/100 · SF: 2.84 · 4.2s" }
+  ]
+
+  export const materialLibrary = [
+    { name:"AISI 1045 Steel", E:205000, nu:0.29, Sy:530, Su:625,
+      density:7850, thermalExpansion:11.5e-6 },
+    { name:"AISI 304 Stainless Steel", E:193000, nu:0.29,
+      Sy:215, Su:505, density:8000, thermalExpansion:17.2e-6 },
+    { name:"Aluminium 6061-T6", E:68900, nu:0.33, Sy:276, Su:310,
+      density:2700, thermalExpansion:23.6e-6 },
+    { name:"Aluminium 1060", E:69000, nu:0.33, Sy:103, Su:110,
+      density:2705, thermalExpansion:23.6e-6 },
+    { name:"Grey Cast Iron (GCI)", E:110000, nu:0.26, Sy:250,
+      Su:180, density:7200, thermalExpansion:10.8e-6 },
+    { name:"Titanium Ti-6Al-4V", E:114000, nu:0.34, Sy:880,
+      Su:950, density:4430, thermalExpansion:8.6e-6 },
+    { name:"HDPE Polymer", E:800, nu:0.44, Sy:25, Su:30,
+      density:950, thermalExpansion:200e-6 }
+  ]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📁  FILE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+src/
+├── components/
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Badge.tsx         (SAFE/CRITICAL/WARN/RUNNING/MESHING)
+│   │   ├── Card.tsx
+│   │   ├── ProgressBar.tsx   (Framer Motion animated)
+│   │   ├── SafetyGauge.tsx   (SVG arc gauge for SF values)
+│   │   └── StatusDot.tsx
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── Sidebar.tsx
+│   │   └── Footer.tsx
+│   ├── terminal/
+│   │   ├── TerminalLog.tsx   (streaming log, monospace)
+│   │   ├── LogLine.tsx       (single line: success/info/value/total)
+│   │   └── PipelineStages.tsx (7-stage progress pills)
+│   ├── visualizations/
+│   │   ├── FEAStressMap.tsx    (SVG gear tooth / beam stress heatmap)
+│   │   ├── CFDFlowMap.tsx      (animated SVG streamlines)
+│   │   ├── DeformationView.tsx (SVG deformed shape overlay)
+│   │   ├── WaveformTrace.tsx   (reused from ECE if combined)
+│   │   └── ColorScaleLegend.tsx (vertical stress scale bar)
+│   ├── designvault/
+│   │   ├── ContributionGraph.tsx (52-week SVG heatmap)
+│   │   ├── ProjectCard.tsx
+│   │   ├── FileTree.tsx
+│   │   ├── MaterialCard.tsx     (property table display)
+│   │   └── CommitHistory.tsx
+│   ├── simforge/
+│   │   ├── SimulationTable.tsx
+│   │   ├── ScoreBreakdown.tsx
+│   │   ├── AnalysisHeader.tsx
+│   │   └── ResultSummary.tsx
+│   ├── mechedge/
+│   │   ├── MetricsRow.tsx
+│   │   ├── PerformanceTrend.tsx  (Recharts area)
+│   │   ├── SafetyFactorChart.tsx (Recharts line + ref lines)
+│   │   ├── CompetencyRadar.tsx   (Recharts radar)
+│   │   ├── DomainTable.tsx
+│   │   ├── CredentialCard.tsx
+│   │   └── CredentialShield.tsx
+│   └── challenge/
+│       ├── ChallengeBrief.tsx
+│       ├── ModelSetup.tsx        (SVG CAD preview + config form)
+│       ├── MaterialSelector.tsx  (dropdown + property card)
+│       ├── BoundaryConditions.tsx
+│       └── SimulationOutput.tsx  (FEA result + AI feedback)
+├── pages/
+│   ├── Landing.tsx
+│   ├── Dashboard.tsx
+│   ├── DesignVault.tsx
+│   ├── DesignVaultProject.tsx
+│   ├── SimForge.tsx
+│   ├── SimForgeRun.tsx         ← HERO SHOWPIECE PAGE
+│   ├── MechEdge.tsx
+│   ├── Challenges.tsx
+│   ├── ChallengeWorkspace.tsx
+│   ├── Portfolio.tsx           ← public, no login
+│   └── Leaderboard.tsx
+├── data/
+│   ├── mockData.ts
+│   ├── mechLogLines.ts         (all simulation log line arrays)
+│   ├── materialLibrary.ts      (all material property sets)
+│   └── feaResults.ts           (pre-computed SVG point arrays)
+├── hooks/
+│   ├── useTerminalLog.ts       (streaming log animation)
+│   ├── usePipelineStage.ts     (log index → stage mapping)
+│   ├── useCountUp.ts
+│   ├── useSafetyColor.ts       (SF value → color mapping)
+│   └── useCountdown.ts
+└── styles/
+    └── globals.css             (CSS variables + Tailwind dark base)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅  FINAL BUILD INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1.  DARK THEME ONLY — bg #0A0F1E root. No light mode.
+2.  Space Grotesk for all headings. JetBrains Mono for all
+    technical values: stresses, safety factors, mesh counts,
+    material properties, convergence residuals, log lines.
+3.  Industrial orange (#F97316) as primary brand color.
+    Steel blue (#60A5FA) as secondary. Both used sparingly.
+4.  SimForge run page (/simforge/:runId) is the HERO PAGE.
+    The animated terminal log, FEA stress map, and stage
+    pipeline progress bar are the three defining experiences.
+    Spend 40% of build effort here.
+5.  FEA Stress Map MUST be rendered as SVG with heat-spectrum
+    fills — not a static image. Gear tooth or beam cross-section.
+6.  CFD Flow Map MUST have animated streamlines using CSS
+    stroke-dashoffset animation on SVG paths.
+7.  Safety Factor must always be color-coded:
+    SF < 1.0 → red (CRITICAL / FAILURE)
+    SF 1.0–1.5 → amber (WARNING)
+    SF 1.5–2.5 → green (SAFE)
+    SF > 2.5 → bright green with ✅ (EXCELLENT)
+8.  Material property tables must use JetBrains Mono throughout.
+9.  All Recharts charts: bg transparent, grid #1F2937,
+    axis labels #6B7280, primary trace --accent-orange.
+10. Pipeline stage bar in SimForge animates stage by stage
+    as log lines cross each stage boundary.
+11. Contribution heatmap: pure SVG rects, no library.
+12. Portfolio page (/portfolio/:username): fully public,
+    no authentication required, employer-facing.
+13. Framer Motion page transitions between all routes.
+14. Mobile responsive: sidebar → drawer on < 768px.
+15. All CTAs: React Hot Toast "⚙️ Simulation feature live soon!"
+16. TypeScript strict mode. All components fully typed.
+17. The material library (7 materials) is selectable in the
+    challenge workspace and updates property display live.
+
+Platform:    Talent Forge — MECH LAB
+Modules:     Design Vault · SimForge · MechEdge
+Tagline:     "Your Designs. Stress-Tested. Verified."
+Brand:       ResourceIndia.co
+Primary CTA: "Start Simulating →"
+Hero Color:  Industrial Orange #F97316
