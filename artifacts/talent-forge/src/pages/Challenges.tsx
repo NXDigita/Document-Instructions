@@ -3,7 +3,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { mockChallenges, mockDomains } from "@/data/mockData";
 import { Link, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+
+const MATERIALS: Record<string, { name: string; E: number; Sy: number }> = {
+  steel: { name: "Structural Steel (S275)", E: 200000, Sy: 275 },
+  aluminum: { name: "Aluminum 6061-T6", E: 69000, Sy: 276 },
+  titanium: { name: "Titanium Grade 5", E: 114000, Sy: 880 },
+};
 import { Clock, Trophy, Play, CheckCircle2, AlertTriangle, Search, Filter, Cpu } from "lucide-react";
 
 export default function Challenges() {
@@ -12,6 +18,24 @@ export default function Challenges() {
   const [activeTab, setActiveTab] = useState("Model Setup");
   const [runState, setRunState] = useState<"idle" | "meshing" | "bc" | "solving" | "results">("idle");
   const [progress, setProgress] = useState(0);
+  const [width, setWidth] = useState(50);
+  const [height, setHeight] = useState(100);
+  const [materialKey, setMaterialKey] = useState<keyof typeof MATERIALS>("steel");
+  const [resultSnapshot, setResultSnapshot] = useState<{ stress: number; sf: number; disp: number; volume: number; pass: boolean; material: string } | null>(null);
+
+  // Live compute (preview values)
+  const live = useMemo(() => {
+    const F = 5000; // N
+    const L = 500;  // mm
+    const m = MATERIALS[materialKey];
+    const I = (width * Math.pow(height, 3)) / 12;          // mm^4
+    const stress = (F * L * (height / 2)) / I;             // MPa
+    const sf = m.Sy / stress;
+    const disp = (F * Math.pow(L, 3)) / (3 * m.E * I);     // mm
+    const volume = (width / 1000) * (height / 1000) * (L / 1000); // m^3
+    const pass = sf >= 1.5 && disp <= 5.0;
+    return { stress, sf, disp, volume, pass, material: m.name };
+  }, [width, height, materialKey]);
 
   // Workspace simulation logic
   useEffect(() => {
@@ -21,18 +45,27 @@ export default function Challenges() {
     const interval = setInterval(() => {
       currentProg += 2;
       setProgress(currentProg);
-      
+
       if (currentProg < 25) setRunState("meshing");
       else if (currentProg < 40) setRunState("bc");
       else if (currentProg < 90) setRunState("solving");
       else if (currentProg >= 100) {
+        setResultSnapshot(live);
         setRunState("results");
         clearInterval(interval);
       }
     }, 100);
 
     return () => clearInterval(interval);
-  }, [runState]);
+  }, [runState, live]);
+
+  const startRun = () => {
+    setProgress(0);
+    setResultSnapshot(null);
+    setRunState("meshing");
+  };
+
+  const result = resultSnapshot;
 
   if (id) {
     const challenge = mockChallenges.find(c => c.id === id) || mockChallenges[0];
@@ -125,20 +158,25 @@ export default function Challenges() {
                 <h3 className="text-white text-sm font-bold mb-3">Parameters</h3>
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs text-[#9CA3AF] flex justify-between"><span>Width (W)</span> <span className="font-mono">50 mm</span></label>
-                    <input type="range" min="10" max="100" defaultValue="50" className="w-full mt-1 accent-[#F97316]" />
+                    <label className="text-xs text-[#9CA3AF] flex justify-between"><span>Width (W)</span> <span className="font-mono">{width} mm</span></label>
+                    <input type="range" min="10" max="100" value={width} onChange={e => setWidth(parseInt(e.target.value))} className="w-full mt-1 accent-[#F97316]" />
                   </div>
                   <div>
-                    <label className="text-xs text-[#9CA3AF] flex justify-between"><span>Height (H)</span> <span className="font-mono">100 mm</span></label>
-                    <input type="range" min="20" max="200" defaultValue="100" className="w-full mt-1 accent-[#F97316]" />
+                    <label className="text-xs text-[#9CA3AF] flex justify-between"><span>Height (H)</span> <span className="font-mono">{height} mm</span></label>
+                    <input type="range" min="20" max="200" value={height} onChange={e => setHeight(parseInt(e.target.value))} className="w-full mt-1 accent-[#F97316]" />
                   </div>
                   <div>
                     <label className="text-xs text-[#9CA3AF]">Material</label>
-                    <select className="w-full mt-1 bg-[#0A0F1E] border border-[#374151] rounded text-xs text-white p-1">
-                      <option>Structural Steel (S275)</option>
-                      <option>Aluminum 6061-T6</option>
-                      <option>Titanium Grade 5</option>
+                    <select value={materialKey} onChange={e => setMaterialKey(e.target.value as keyof typeof MATERIALS)} className="w-full mt-1 bg-[#0A0F1E] border border-[#374151] rounded text-xs text-white p-1">
+                      {Object.entries(MATERIALS).map(([key, m]) => (
+                        <option key={key} value={key}>{m.name}</option>
+                      ))}
                     </select>
+                  </div>
+                  <div className="pt-2 mt-2 border-t border-[#1F2937] text-[10px] font-mono text-[#9CA3AF] space-y-1">
+                    <div className="flex justify-between"><span>Live SF</span><span className={live.sf >= 1.5 ? "text-[#22C55E]" : "text-[#EF4444]"}>{live.sf.toFixed(2)}</span></div>
+                    <div className="flex justify-between"><span>Live σ</span><span className="text-white">{live.stress.toFixed(1)} MPa</span></div>
+                    <div className="flex justify-between"><span>Live δ</span><span className={live.disp <= 5 ? "text-[#22C55E]" : "text-[#EF4444]"}>{live.disp.toFixed(2)} mm</span></div>
                   </div>
                 </div>
               </div>
@@ -212,8 +250,8 @@ export default function Challenges() {
                     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}>
                       <line x1="60" y1="90" x2="60" y2="50" stroke="#fff" strokeWidth="1" strokeDasharray="2 2" />
                       <line x1="60" y1="50" x2="80" y2="50" stroke="#fff" strokeWidth="1" />
-                      <rect x="80" y="40" width="80" height="20" fill="#111827" stroke="#374151" rx="2" />
-                      <text x="85" y="54" fill="#fff" fontSize="10" fontFamily="monospace">Max: 185 MPa</text>
+                      <rect x="80" y="40" width="100" height="20" fill="#111827" stroke="#374151" rx="2" />
+                      <text x="85" y="54" fill="#fff" fontSize="10" fontFamily="monospace">Max: {result ? result.stress.toFixed(0) : "—"} MPa</text>
                     </motion.g>
 
                     {/* Max Disp annotation */}
@@ -221,8 +259,8 @@ export default function Challenges() {
                       <line x1="410" y1="140" x2="410" y2="190" stroke="#60A5FA" strokeWidth="1" />
                       <line x1="405" y1="140" x2="415" y2="140" stroke="#60A5FA" strokeWidth="1" />
                       <line x1="405" y1="190" x2="415" y2="190" stroke="#60A5FA" strokeWidth="1" />
-                      <rect x="420" y="155" width="60" height="20" fill="#111827" stroke="#1D4ED8" rx="2" />
-                      <text x="425" y="169" fill="#60A5FA" fontSize="10" fontFamily="monospace">4.2 mm</text>
+                      <rect x="420" y="155" width="70" height="20" fill="#111827" stroke="#1D4ED8" rx="2" />
+                      <text x="425" y="169" fill="#60A5FA" fontSize="10" fontFamily="monospace">{result ? result.disp.toFixed(2) : "—"} mm</text>
                     </motion.g>
                   </svg>
                 ) : (
@@ -253,7 +291,7 @@ export default function Challenges() {
           <div className="w-[320px] border-l border-[#1F2937] bg-[#111827] flex flex-col shrink-0">
             <div className="p-4 border-b border-[#1F2937] bg-[#0A0F1E]">
               <button 
-                onClick={() => setRunState("meshing")}
+                onClick={startRun}
                 disabled={runState !== "idle" && runState !== "results"}
                 className={`w-full h-12 flex items-center justify-center gap-2 font-bold rounded-md transition-all shadow-[0_4px_12px_rgba(249,115,22,0.2)] ${runState === "idle" || runState === "results" ? 'bg-[#F97316] hover:bg-[#EA6C0A] text-white' : 'bg-[#374151] text-[#9CA3AF] cursor-not-allowed shadow-none'}`}
               >
@@ -303,40 +341,53 @@ export default function Challenges() {
                       {progress > 80 && <motion.div initial={{opacity:0}} animate={{opacity:1}} className="text-[#60A5FA]">[solve] Iter 1: Residual 4.2e-3</motion.div>}
                       {progress > 85 && <motion.div initial={{opacity:0}} animate={{opacity:1}} className="text-[#22C55E]">[solve] Iter 4: Converged (Res: 1.1e-6)</motion.div>}
                       
-                      {runState === "results" && (
+                      {runState === "results" && result && (
                         <motion.div initial={{opacity:0}} animate={{opacity:1}} className="mt-4 border-t border-[#374151] pt-2">
-                          <div className="text-[#22C55E] font-bold mb-1">ANALYSIS COMPLETE</div>
-                          <div className="text-white">Max Stress: 185 MPa</div>
-                          <div className="text-white">Safety Factor: 1.35</div>
-                          <div className="text-[#EF4444] mt-1">Status: FAILED (SF {'<'} 1.5)</div>
+                          <div className={`font-bold mb-1 ${result.pass ? 'text-[#22C55E]' : 'text-[#EF4444]'}`}>ANALYSIS COMPLETE</div>
+                          <div className="text-white">Material: {result.material}</div>
+                          <div className="text-white">Max Stress: {result.stress.toFixed(1)} MPa</div>
+                          <div className="text-white">Safety Factor: {result.sf.toFixed(2)}</div>
+                          <div className="text-white">Max Disp.: {result.disp.toFixed(2)} mm</div>
+                          <div className={`mt-1 ${result.pass ? 'text-[#22C55E]' : 'text-[#EF4444]'}`}>
+                            Status: {result.pass ? 'PASSED' : `FAILED (${result.sf < 1.5 ? 'SF < 1.5' : 'δ > 5mm'})`}
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
                   </div>
 
                   {/* Results Summary (shows when complete) */}
-                  {runState === "results" && (
-                    <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} className="mt-4 bg-[#450A0A]/30 border border-[#7F1D1D] rounded-lg p-4">
+                  {runState === "results" && result && (
+                    <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} className={`mt-4 rounded-lg p-4 border ${result.pass ? 'bg-[#052E16]/30 border-[#166534]' : 'bg-[#450A0A]/30 border-[#7F1D1D]'}`}>
                       <div className="flex items-center gap-2 mb-3">
-                        <AlertTriangle className="w-5 h-5 text-[#EF4444]" />
-                        <h4 className="font-space font-bold text-white">Analysis Failed</h4>
+                        {result.pass ? <CheckCircle2 className="w-5 h-5 text-[#22C55E]" /> : <AlertTriangle className="w-5 h-5 text-[#EF4444]" />}
+                        <h4 className="font-space font-bold text-white">{result.pass ? 'Analysis Passed' : 'Analysis Failed'}</h4>
                       </div>
                       <div className="space-y-2 text-xs font-mono">
                         <div className="flex justify-between text-[#9CA3AF]">
                           <span>Safety Factor</span>
-                          <span className="text-[#EF4444]">1.35 (Target: 1.5)</span>
+                          <span className={result.sf >= 1.5 ? 'text-[#22C55E]' : 'text-[#EF4444]'}>{result.sf.toFixed(2)} (Target: ≥1.5)</span>
                         </div>
                         <div className="flex justify-between text-[#9CA3AF]">
                           <span>Max Stress</span>
-                          <span className="text-white">185 MPa</span>
+                          <span className="text-white">{result.stress.toFixed(1)} MPa</span>
                         </div>
                         <div className="flex justify-between text-[#9CA3AF]">
                           <span>Max Disp.</span>
-                          <span className="text-[#22C55E]">4.2 mm (Target: {'<'}5)</span>
+                          <span className={result.disp <= 5 ? 'text-[#22C55E]' : 'text-[#EF4444]'}>{result.disp.toFixed(2)} mm (Target: {'<'}5)</span>
+                        </div>
+                        <div className="flex justify-between text-[#9CA3AF]">
+                          <span>Volume</span>
+                          <span className={result.volume < 0.005 ? 'text-[#22C55E]' : 'text-[#FBBF24]'}>{result.volume.toFixed(4)} m³</span>
                         </div>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#7F1D1D] text-xs text-[#9CA3AF] leading-relaxed">
-                        <strong className="text-[#EF4444]">AI Feedback:</strong> The design fails the safety factor constraint. Increase the height (H) parameter to improve the section modulus, or select a stronger material.
+                      <div className={`mt-4 pt-3 border-t text-xs text-[#9CA3AF] leading-relaxed ${result.pass ? 'border-[#166534]' : 'border-[#7F1D1D]'}`}>
+                        <strong className={result.pass ? 'text-[#22C55E]' : 'text-[#EF4444]'}>AI Feedback:</strong>{' '}
+                        {result.pass
+                          ? `Design meets all targets. Try reducing height to minimize mass while keeping SF ≥ 1.5.`
+                          : result.sf < 1.5
+                            ? `Increase height (H) to grow the section modulus, or switch to a stronger material like Titanium Grade 5.`
+                            : `Increase stiffness — grow height (H) or pick a higher-modulus material to cut deflection.`}
                       </div>
                     </motion.div>
                   )}
