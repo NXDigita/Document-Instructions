@@ -1,7 +1,8 @@
 import { Link } from "wouter";
-import { Settings, Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { mockUser } from "@/data/mockData";
+import { SearchBar } from "@/components/layout/SearchBar";
 
 export function Navbar() {
   return (
@@ -25,14 +26,7 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="hidden lg:flex relative">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input 
-            type="text" 
-            placeholder="Search challenges, designs..." 
-            className="h-9 w-64 bg-[#1A2232] border border-border rounded-md pl-9 pr-4 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#F97316] focus:ring-1 focus:ring-[#F97316] transition-all"
-          />
-        </div>
+        <SearchBar />
         <button className="text-muted-foreground hover:text-white transition-colors relative">
           <Bell className="w-5 h-5" />
           <span className="absolute top-0 right-0 w-2 h-2 bg-[#F97316] rounded-full border-2 border-[#0A0F1E]"></span>
