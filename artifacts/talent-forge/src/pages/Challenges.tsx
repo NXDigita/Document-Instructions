@@ -4,7 +4,7 @@ import { mockChallenges, mockDomains } from "@/data/mockData";
 import { Link, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Clock, Trophy, Play, CheckCircle2, AlertTriangle, Search, Filter } from "lucide-react";
+import { Clock, Trophy, Play, CheckCircle2, AlertTriangle, Search, Filter, Cpu } from "lucide-react";
 
 export default function Challenges() {
   const { id } = useParams();
