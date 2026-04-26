@@ -126,3 +126,97 @@ export const terminalLogText = `[15:22:08.001] ✓ Project loaded: spur-gear-ass
 [15:22:10.400] → TFES score updated: 82 → 86 (+4 points)
 [15:22:10.420] → +320 XP added to Raj Kumar
 [15:22:10.440] ✓ Portfolio updated: raj-kumar-mech.talentforge.io`;
+
+export type NotificationKind = "sim" | "challenge" | "badge" | "system";
+
+export interface MockNotification {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  body: string;
+  meta?: string;
+  href: string;
+  time: string;
+  unread: boolean;
+  status?: "SAFE" | "WARN" | "CRITICAL" | "NEW" | "MINTED" | "INFO";
+}
+
+export const mockNotifications: MockNotification[] = [
+  {
+    id: "n1",
+    kind: "sim",
+    title: "FEA passed — spur-gear-assembly",
+    body: "Safety Factor 2.84 · Peak σ 187.4 MPa · Score 89/100",
+    meta: "run-001 · AISI 1045 Steel",
+    href: "/simforge/run-001",
+    time: "2 min ago",
+    unread: true,
+    status: "SAFE",
+  },
+  {
+    id: "n2",
+    kind: "badge",
+    title: "Badge minted: Gear FEA Analysis — Verified",
+    body: "Cryptographic credential added to your portfolio.",
+    meta: "Polygon PoS · 0x4c2b…f89a",
+    href: "/portfolio/raj-kumar-mech",
+    time: "5 min ago",
+    unread: true,
+    status: "MINTED",
+  },
+  {
+    id: "n3",
+    kind: "sim",
+    title: "Critical stress detected — bracket-mount-v1",
+    body: "SF 0.87 — exceeds yield in fillet zone. Re-design required.",
+    meta: "run-002 · auto-retry triggered",
+    href: "/simforge/run-002",
+    time: "1 hr ago",
+    unread: true,
+    status: "CRITICAL",
+  },
+  {
+    id: "n4",
+    kind: "challenge",
+    title: "New challenge invite: CFD Heat Exchanger",
+    body: "Expert tier · 450 XP + ₹12,000 · 5 days remaining",
+    meta: "Recommended by MechEdge based on your CFD progress",
+    href: "/challenges/c2",
+    time: "3 hr ago",
+    unread: true,
+    status: "NEW",
+  },
+  {
+    id: "n5",
+    kind: "challenge",
+    title: "Cantilever Beam — 72% complete",
+    body: "Pick up where you left off. Mesh ready, BCs applied.",
+    meta: "FEA Structural · Intermediate",
+    href: "/challenges/c1",
+    time: "Yesterday",
+    unread: false,
+    status: "INFO",
+  },
+  {
+    id: "n6",
+    kind: "sim",
+    title: "CFD warning — pipe-bend-flow",
+    body: "ΔP +12% above target. Review inlet velocity profile.",
+    meta: "run-003 · CFD Internal",
+    href: "/simforge/run-003",
+    time: "2 days ago",
+    unread: false,
+    status: "WARN",
+  },
+  {
+    id: "n7",
+    kind: "system",
+    title: "TFES score updated: 82 → 86",
+    body: "Your Talent Forge Engineering Score climbed by 4 points.",
+    meta: "Triggered by run-001 verification",
+    href: "/dashboard",
+    time: "2 days ago",
+    unread: false,
+    status: "INFO",
+  },
+];

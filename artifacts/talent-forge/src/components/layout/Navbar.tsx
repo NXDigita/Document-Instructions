@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Bell, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { Show, useUser, useClerk } from "@clerk/react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -13,6 +13,7 @@ import {
 import { mockUser } from "@/data/mockData";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { NotificationsInbox } from "@/components/layout/NotificationsInbox";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 function UserMenu() {
@@ -107,10 +108,7 @@ export function Navbar() {
         <ThemeToggle />
         <Show when="signed-in">
           <CommandPalette />
-          <button className="text-muted-foreground hover:text-white transition-colors relative">
-            <Bell className="w-5 h-5" />
-            <span className="absolute top-0 right-0 w-2 h-2 bg-[#F97316] rounded-full border-2 border-[#0A0F1E]"></span>
-          </button>
+          <NotificationsInbox />
           <UserMenu />
         </Show>
         <Show when="signed-out">

@@ -32,3 +32,8 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 - `ThemeToggle` (Sun/Moon button) lives in the navbar for both signed-in and signed-out states.
 - Light/dark CSS variables defined in `.light` and `.dark` blocks of `src/index.css`. A dedicated `theme-overrides` Tailwind layer maps hardcoded arbitrary hex Tailwind classes (e.g. `bg-[#0A0F1E]`) to light-mode equivalents — avoids refactoring every page.
 - Clerk appearance is rebuilt reactively via `makeClerkAppearance(mode)` keyed off `useTheme().resolvedTheme`, so sign-in / sign-up flip with the rest of the app.
+
+## Talent Forge — Notifications Inbox
+
+- `mockData.ts` exports `mockNotifications` (sim results, challenge invites, badge mints, system events) typed as `MockNotification`.
+- `NotificationsInbox` (signed-in only) replaces the static bell. It shows an unread count badge, supports All / Unread filters, mark-all-read, per-row read state, status badges (SAFE/WARN/CRITICAL/NEW/MINTED/INFO), and routes to the relevant page on click.
