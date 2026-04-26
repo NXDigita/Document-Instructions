@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { mockUser } from "@/data/mockData";
 import { SearchBar } from "@/components/layout/SearchBar";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 
 function UserMenu() {
   const { user } = useUser();
@@ -103,6 +104,7 @@ export function Navbar() {
       <div className="flex items-center gap-4">
         <SearchBar />
         <Show when="signed-in">
+          <CommandPalette />
           <button className="text-muted-foreground hover:text-white transition-colors relative">
             <Bell className="w-5 h-5" />
             <span className="absolute top-0 right-0 w-2 h-2 bg-[#F97316] rounded-full border-2 border-[#0A0F1E]"></span>

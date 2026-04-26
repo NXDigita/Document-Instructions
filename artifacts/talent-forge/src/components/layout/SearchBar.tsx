@@ -111,8 +111,11 @@ export function SearchBar() {
         onFocus={() => setOpen(true)}
         onKeyDown={onKey}
         placeholder="Search challenges, designs, engineers..."
-        className="h-9 w-72 bg-[#1A2232] border border-border rounded-md pl-9 pr-4 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#F97316] focus:ring-1 focus:ring-[#F97316] transition-all"
+        className="h-9 w-72 bg-[#1A2232] border border-border rounded-md pl-9 pr-14 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#F97316] focus:ring-1 focus:ring-[#F97316] transition-all"
       />
+      <kbd className="absolute right-2 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center gap-0.5 h-5 px-1.5 rounded bg-[#0A0F1E] border border-[#1F2937] text-[10px] font-mono text-muted-foreground pointer-events-none">
+        ⌘K
+      </kbd>
       {open && query.trim() && (
         <div className="absolute top-11 left-0 w-[420px] max-h-[480px] overflow-y-auto bg-[#0F1626] border border-[#1F2937] rounded-md shadow-2xl z-50 custom-scrollbar">
           {filtered.length === 0 ? (
