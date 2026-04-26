@@ -1,0 +1,22 @@
+.cl-formFieldInput::placeholder {
+  color: #6B7280;
+  opacity: 1;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background-color: #1F2937 !important;
+  border-color: #F97316 !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background-color: #EA6C0A !important;
+}
+
+.cl-footerActionLink:hover {
+  color: #FB923C !important;
+}
+
+.cl-formFieldInput:focus {
+  border-color: #F97316 !important;
+  box-shadow: 0 0 0 1px #F97316 !important;
+}

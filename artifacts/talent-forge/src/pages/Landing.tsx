@@ -76,7 +76,7 @@ export default function Landing() {
               can verify in one click.
             </p>
             <div className="flex flex-col sm:flex-row items-start justify-start gap-4">
-              <Link href="/dashboard" className="w-full sm:w-auto h-12 px-8 bg-[#F97316] hover:bg-[#EA6C0A] text-white font-bold rounded-md flex items-center justify-center gap-2 transition-all hover:shadow-[0_4px_12px_rgba(249,115,22,0.4)]">
+              <Link href="/sign-up" className="w-full sm:w-auto h-12 px-8 bg-[#F97316] hover:bg-[#EA6C0A] text-white font-bold rounded-md flex items-center justify-center gap-2 transition-all hover:shadow-[0_4px_12px_rgba(249,115,22,0.4)]">
                 <Settings className="w-5 h-5" /> Start Simulating — Free
               </Link>
               <button className="w-full sm:w-auto h-12 px-8 bg-transparent border-2 border-[#60A5FA] text-[#60A5FA] font-medium rounded-md flex items-center justify-center gap-2 transition-colors hover:bg-[#60A5FA]/10">
