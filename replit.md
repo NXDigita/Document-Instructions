@@ -25,3 +25,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Talent Forge — Theming
+
+- next-themes powers dark/light switching via `<ThemeProvider>` (attribute="class", defaultTheme="dark", localStorage key `talent-forge-theme`).
+- `ThemeToggle` (Sun/Moon button) lives in the navbar for both signed-in and signed-out states.
+- Light/dark CSS variables defined in `.light` and `.dark` blocks of `src/index.css`. A dedicated `theme-overrides` Tailwind layer maps hardcoded arbitrary hex Tailwind classes (e.g. `bg-[#0A0F1E]`) to light-mode equivalents — avoids refactoring every page.
+- Clerk appearance is rebuilt reactively via `makeClerkAppearance(mode)` keyed off `useTheme().resolvedTheme`, so sign-in / sign-up flip with the rest of the app.

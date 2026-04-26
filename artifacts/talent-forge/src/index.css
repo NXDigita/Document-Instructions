@@ -1,4 +1,4 @@
-@layer theme, base, clerk, components, utilities;
+@layer theme, base, clerk, components, utilities, theme-overrides;
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -143,7 +143,80 @@
   --radius: 0.5rem;
 }
 
+.light {
+  --bg-root: #FFFFFF;
+  --bg-surface: #F9FAFB;
+  --bg-elevated: #E5E7EB;
+  --bg-input: #F3F4F6;
+  --bg-blueprint: #F0F9FF;
+
+  --border-default: #E5E7EB;
+  --border-active: #F97316;
+  --border-muted: #D1D5DB;
+
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --text-value: #2563EB;
+  --text-pass: #16A34A;
+  --text-fail: #DC2626;
+  --text-warn: #D97706;
+
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 220 13% 91%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 220 13% 91%;
+
+  --primary: 24 93% 53%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: 24 93% 40%;
+
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --secondary-border: 220 13% 91%;
+
+  --muted: 220 14% 96%;
+  --muted-foreground: 215 16% 47%;
+  --muted-border: 220 13% 91%;
+
+  --accent: 220 14% 96%;
+  --accent-foreground: 222 47% 11%;
+  --accent-border: 220 13% 91%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 50%;
+
+  --border: 220 13% 91%;
+  --input: 220 14% 96%;
+  --ring: 24 93% 53%;
+}
+
 .dark {
+  --bg-root: #0A0F1E;
+  --bg-surface: #111827;
+  --bg-elevated: #1F2937;
+  --bg-input: #1A2232;
+  --bg-blueprint: #0D1B2A;
+
+  --border-default: #1F2937;
+  --border-active: #F97316;
+  --border-muted: #374151;
+
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --text-value: #60A5FA;
+  --text-pass: #22C55E;
+  --text-fail: #EF4444;
+  --text-warn: #FBBF24;
+
   --background: 225 50% 8%; /* 225, 50%, 8% = #0A0F1E */
   --foreground: 210 40% 98%;
 
@@ -190,4 +263,67 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-space);
   }
+}
+
+@layer theme-overrides {
+  /* Light-mode overrides for hardcoded Tailwind arbitrary-value classes
+     used across pages. Selectors must escape [, ], # to match Tailwind's
+     compiled class names. */
+
+  /* Backgrounds: dark navy/charcoal -> white/light gray surfaces */
+  .light .bg-\[\#0A0F1E\] { background-color: #FFFFFF; }
+  .light .bg-\[\#111827\] { background-color: #F9FAFB; }
+  .light .bg-\[\#1F2937\] { background-color: #E5E7EB; }
+  .light .bg-\[\#1A2232\] { background-color: #F3F4F6; }
+  .light .bg-\[\#0D1B2A\] { background-color: #F0F9FF; }
+  .light .bg-\[\#374151\] { background-color: #D1D5DB; }
+  .light .bg-\[\#4B5563\] { background-color: #9CA3AF; }
+  .light .bg-\[\#0F172A\] { background-color: #F1F5F9; }
+
+  /* Translucent dark overlays -> translucent light overlays */
+  .light .bg-\[\#0A0F1E\]\/30 { background-color: rgba(255, 255, 255, 0.6); }
+  .light .bg-\[\#0A0F1E\]\/50 { background-color: rgba(255, 255, 255, 0.7); }
+  .light .bg-\[\#0A0F1E\]\/60 { background-color: rgba(255, 255, 255, 0.75); }
+  .light .bg-\[\#0A0F1E\]\/70 { background-color: rgba(255, 255, 255, 0.8); }
+  .light .bg-\[\#0A0F1E\]\/80 { background-color: rgba(255, 255, 255, 0.85); }
+  .light .bg-\[\#0A0F1E\]\/90 { background-color: rgba(255, 255, 255, 0.9); }
+  .light .bg-\[\#111827\]\/50 { background-color: rgba(249, 250, 251, 0.5); }
+  .light .bg-\[\#111827\]\/80 { background-color: rgba(249, 250, 251, 0.85); }
+  .light .bg-\[\#1F2937\]\/50 { background-color: rgba(229, 231, 235, 0.5); }
+  .light .bg-\[\#1F2937\]\/80 { background-color: rgba(229, 231, 235, 0.85); }
+
+  /* Text: white/light gray -> dark gray */
+  .light .text-white { color: #111827; }
+  .light .text-\[\#F9FAFB\] { color: #111827; }
+  .light .text-\[\#FFFFFF\] { color: #111827; }
+  .light .text-\[\#E5E7EB\] { color: #1F2937; }
+  .light .text-\[\#D1D5DB\] { color: #374151; }
+  .light .text-\[\#9CA3AF\] { color: #4B5563; }
+  .light .text-\[\#6B7280\] { color: #6B7280; }
+  .light .text-\[\#4B5563\] { color: #6B7280; }
+
+  /* Borders */
+  .light .border-\[\#1F2937\] { border-color: #E5E7EB; }
+  .light .border-\[\#374151\] { border-color: #D1D5DB; }
+  .light .border-\[\#111827\] { border-color: #E5E7EB; }
+  .light .border-\[\#0A0F1E\] { border-color: #FFFFFF; }
+  .light .border-\[\#1F2937\]\/50 { border-color: rgba(229, 231, 235, 0.7); }
+
+  /* Hover state utilities */
+  .light .hover\:bg-\[\#1F2937\]:hover { background-color: #E5E7EB; }
+  .light .hover\:bg-\[\#111827\]:hover { background-color: #F3F4F6; }
+  .light .hover\:bg-\[\#0A0F1E\]:hover { background-color: #F9FAFB; }
+  .light .hover\:text-white:hover { color: #111827; }
+  .light .hover\:border-\[\#1F2937\]:hover { border-color: #E5E7EB; }
+  .light .hover\:border-\[\#374151\]:hover { border-color: #D1D5DB; }
+
+  /* Focus / ring */
+  .light .focus\:bg-\[\#1F2937\]:focus { background-color: #E5E7EB; }
+  .light .focus\:text-white:focus { color: #111827; }
+
+  /* Steel blue accent text used in stats stays readable */
+  .light .text-\[\#60A5FA\] { color: #2563EB; }
+
+  /* Body fallback gradient/grid backgrounds */
+  .light body { background-color: #FFFFFF; }
 }

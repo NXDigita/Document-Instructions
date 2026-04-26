@@ -2,9 +2,11 @@ import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wo
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ClerkProvider, SignIn, SignUp, Show, useClerk } from "@clerk/react";
 import { dark } from "@clerk/themes";
-import { useEffect, useRef, type ComponentType } from "react";
+import { useTheme } from "next-themes";
+import { useEffect, useMemo, useRef, type ComponentType } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import NotFound from "@/pages/not-found";
 
 import Landing from "@/pages/Landing";
@@ -33,62 +35,86 @@ function stripBase(path: string): string {
     : path;
 }
 
-const clerkAppearance = {
-  baseTheme: dark,
-  cssLayerName: "clerk",
-  options: {
-    logoPlacement: "inside" as const,
-    logoLinkUrl: basePath || "/",
-    logoImageUrl: `${typeof window !== "undefined" ? window.location.origin : ""}${basePath}/logo.svg`,
-    socialButtonsPlacement: "top" as const,
-    socialButtonsVariant: "blockButton" as const,
-  },
-  variables: {
-    colorPrimary: "#F97316",
-    colorForeground: "#F9FAFB",
-    colorMutedForeground: "#9CA3AF",
-    colorDanger: "#EF4444",
-    colorBackground: "#111827",
-    colorInput: "#0A0F1E",
-    colorInputForeground: "#F9FAFB",
-    colorNeutral: "#1F2937",
-    fontFamily: "'Inter', system-ui, sans-serif",
-    borderRadius: "0.5rem",
-  },
-  elements: {
-    rootBox: "w-full",
-    cardBox:
-      "bg-[#111827] border border-[#1F2937] rounded-2xl w-[440px] max-w-full overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]",
-    card: "!shadow-none !border-0 !bg-transparent !rounded-none px-2",
-    footer:
-      "!shadow-none !border-0 !bg-[#0A0F1E] !rounded-none border-t border-[#1F2937] px-6 py-4",
-    main: "gap-4",
-    headerTitle: "text-white font-bold text-2xl",
-    headerSubtitle: "text-[#9CA3AF] text-sm",
-    socialButtonsBlockButton:
-      "bg-[#0A0F1E] border border-[#1F2937] hover:bg-[#1F2937] transition-colors h-11",
-    socialButtonsBlockButtonText: "text-white font-medium",
-    dividerLine: "bg-[#1F2937]",
-    dividerText: "text-[#6B7280] text-xs uppercase tracking-wider",
-    formFieldLabel: "text-[#E5E7EB] text-xs font-medium uppercase tracking-wider",
-    formFieldInput:
-      "bg-[#0A0F1E] border border-[#1F2937] text-white placeholder:text-[#6B7280] focus:border-[#F97316] focus:ring-1 focus:ring-[#F97316]",
-    formButtonPrimary:
-      "bg-[#F97316] hover:bg-[#EA6C0A] text-white font-bold h-11 shadow-[0_4px_12px_rgba(249,115,22,0.3)] normal-case",
-    footerActionText: "text-[#9CA3AF] text-sm",
-    footerActionLink: "text-[#F97316] hover:text-[#FB923C] font-medium",
-    identityPreviewEditButton: "text-[#F97316] hover:text-[#FB923C]",
-    formFieldSuccessText: "text-[#22C55E]",
-    alertText: "text-[#EF4444] text-sm",
-    alert: "bg-[#450A0A]/30 border border-[#7F1D1D] rounded-md",
-    otpCodeFieldInput:
-      "bg-[#0A0F1E] border border-[#1F2937] text-white focus:border-[#F97316]",
-    formFieldRow: "space-y-1.5",
-    logoBox: "justify-center mb-2",
-    logoImage: "h-8 w-auto",
-    formResendCodeLink: "text-[#F97316] hover:text-[#FB923C]",
-  },
-};
+function makeClerkAppearance(mode: "dark" | "light") {
+  const isDark = mode === "dark";
+  const palette = isDark
+    ? {
+        bgCard: "#111827",
+        bgInput: "#0A0F1E",
+        bgFooter: "#0A0F1E",
+        borderLine: "#1F2937",
+        textPrimary: "#F9FAFB",
+        textSecondary: "#9CA3AF",
+        textMuted: "#6B7280",
+        textLabel: "#E5E7EB",
+        socialBg: "#0A0F1E",
+        socialHover: "#1F2937",
+        alertBg: "rgba(127, 29, 29, 0.3)",
+        alertBorder: "#7F1D1D",
+      }
+    : {
+        bgCard: "#FFFFFF",
+        bgInput: "#FFFFFF",
+        bgFooter: "#F9FAFB",
+        borderLine: "#E5E7EB",
+        textPrimary: "#111827",
+        textSecondary: "#4B5563",
+        textMuted: "#6B7280",
+        textLabel: "#374151",
+        socialBg: "#FFFFFF",
+        socialHover: "#F3F4F6",
+        alertBg: "rgba(254, 226, 226, 0.6)",
+        alertBorder: "#FCA5A5",
+      };
+
+  return {
+    baseTheme: isDark ? dark : undefined,
+    cssLayerName: "clerk",
+    options: {
+      logoPlacement: "inside" as const,
+      logoLinkUrl: basePath || "/",
+      logoImageUrl: `${typeof window !== "undefined" ? window.location.origin : ""}${basePath}/logo.svg`,
+      socialButtonsPlacement: "top" as const,
+      socialButtonsVariant: "blockButton" as const,
+    },
+    variables: {
+      colorPrimary: "#F97316",
+      colorForeground: palette.textPrimary,
+      colorMutedForeground: palette.textSecondary,
+      colorDanger: "#EF4444",
+      colorBackground: palette.bgCard,
+      colorInput: palette.bgInput,
+      colorInputForeground: palette.textPrimary,
+      colorNeutral: palette.borderLine,
+      fontFamily: "'Inter', system-ui, sans-serif",
+      borderRadius: "0.5rem",
+    },
+    elements: {
+      rootBox: "w-full",
+      cardBox: `rounded-2xl w-[440px] max-w-full overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,${isDark ? "0.5" : "0.15"})]`,
+      card: "!shadow-none !border-0 !bg-transparent !rounded-none px-2",
+      footer: "!shadow-none !rounded-none px-6 py-4",
+      main: "gap-4",
+      headerTitle: "font-bold text-2xl",
+      headerSubtitle: "text-sm",
+      socialButtonsBlockButton: "transition-colors h-11",
+      socialButtonsBlockButtonText: "font-medium",
+      dividerText: "text-xs uppercase tracking-wider",
+      formFieldLabel: "text-xs font-medium uppercase tracking-wider",
+      formButtonPrimary:
+        "bg-[#F97316] hover:bg-[#EA6C0A] text-white font-bold h-11 shadow-[0_4px_12px_rgba(249,115,22,0.3)] normal-case",
+      footerActionText: "text-sm",
+      footerActionLink: "text-[#F97316] hover:text-[#FB923C] font-medium",
+      identityPreviewEditButton: "text-[#F97316] hover:text-[#FB923C]",
+      formFieldSuccessText: "text-[#22C55E]",
+      alertText: "text-[#EF4444] text-sm",
+      formFieldRow: "space-y-1.5",
+      logoBox: "justify-center mb-2",
+      logoImage: "h-8 w-auto",
+      formResendCodeLink: "text-[#F97316] hover:text-[#FB923C]",
+    },
+  };
+}
 
 function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -231,12 +257,17 @@ function Router() {
 
 function ClerkProviderWithRoutes() {
   const [, setLocation] = useLocation();
+  const { resolvedTheme } = useTheme();
+  const appearance = useMemo(
+    () => makeClerkAppearance(resolvedTheme === "light" ? "light" : "dark"),
+    [resolvedTheme],
+  );
 
   return (
     <ClerkProvider
       publishableKey={clerkPubKey}
       proxyUrl={clerkProxyUrl}
-      appearance={clerkAppearance}
+      appearance={appearance}
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
@@ -269,9 +300,11 @@ function ClerkProviderWithRoutes() {
 
 function App() {
   return (
-    <WouterRouter base={basePath}>
-      <ClerkProviderWithRoutes />
-    </WouterRouter>
+    <ThemeProvider>
+      <WouterRouter base={basePath}>
+        <ClerkProviderWithRoutes />
+      </WouterRouter>
+    </ThemeProvider>
   );
 }
 
