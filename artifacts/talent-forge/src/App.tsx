@@ -1,8 +1,8 @@
-import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import { ClerkProvider, SignIn, SignUp, useClerk } from "@clerk/react";
+import { ClerkProvider, SignIn, SignUp, Show, useClerk } from "@clerk/react";
 import { dark } from "@clerk/themes";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
@@ -171,22 +171,59 @@ function ClerkQueryClientCacheInvalidator() {
   return null;
 }
 
+function HomeRedirect() {
+  return (
+    <>
+      <Show when="signed-in">
+        <Redirect to="/dashboard" />
+      </Show>
+      <Show when="signed-out">
+        <Landing />
+      </Show>
+    </>
+  );
+}
+
+function Protected<P extends object>(Component: ComponentType<P>) {
+  return function Guarded(props: P) {
+    return (
+      <>
+        <Show when="signed-in">
+          <Component {...props} />
+        </Show>
+        <Show when="signed-out">
+          <Redirect to="/sign-in" />
+        </Show>
+      </>
+    );
+  };
+}
+
+const ProtectedDashboard = Protected(Dashboard);
+const ProtectedDesignVault = Protected(DesignVault);
+const ProtectedSimForge = Protected(SimForge);
+const ProtectedSimForgeRun = Protected(SimForgeRun);
+const ProtectedMechEdge = Protected(MechEdge);
+const ProtectedChallenges = Protected(Challenges);
+const ProtectedPortfolio = Protected(Portfolio);
+const ProtectedLeaderboard = Protected(Leaderboard);
+
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Landing} />
+      <Route path="/" component={HomeRedirect} />
       <Route path="/sign-in/*?" component={SignInPage} />
       <Route path="/sign-up/*?" component={SignUpPage} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/designvault" component={DesignVault} />
-      <Route path="/designvault/:projectId" component={DesignVault} />
-      <Route path="/simforge" component={SimForge} />
-      <Route path="/simforge/:runId" component={SimForgeRun} />
-      <Route path="/mechedge" component={MechEdge} />
-      <Route path="/challenges" component={Challenges} />
-      <Route path="/challenges/:id" component={Challenges} />
-      <Route path="/portfolio/:username" component={Portfolio} />
-      <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/dashboard" component={ProtectedDashboard} />
+      <Route path="/designvault" component={ProtectedDesignVault} />
+      <Route path="/designvault/:projectId" component={ProtectedDesignVault} />
+      <Route path="/simforge" component={ProtectedSimForge} />
+      <Route path="/simforge/:runId" component={ProtectedSimForgeRun} />
+      <Route path="/mechedge" component={ProtectedMechEdge} />
+      <Route path="/challenges" component={ProtectedChallenges} />
+      <Route path="/challenges/:id" component={ProtectedChallenges} />
+      <Route path="/portfolio/:username" component={ProtectedPortfolio} />
+      <Route path="/leaderboard" component={ProtectedLeaderboard} />
       <Route component={NotFound} />
     </Switch>
   );
